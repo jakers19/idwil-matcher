@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDWIL — Find your doors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF7F2; --ink:#20302F; --ink-soft:#54615F; --line:#E4DDD2;
+  --teal:#34655C; --teal-deep:#274D46;
+  --people:#B65C4B; --ideas:#5B5EA6; --things:#A87A2A;
+  --people-tint:#F6EAE6; --ideas-tint:#EBEBF4; --things-tint:#F4EDDD;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Alegreya Sans",system-ui,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:660px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3,.door-name{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+.mono{font-family:"Spline Sans Mono",monospace}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:10}
+#progress b{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+
+/* header */
+header{padding:64px 0 12px;text-align:center}
+header .brand{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
+header h1{font-size:clamp(30px,6vw,42px);margin:14px 0 10px}
+header p{color:var(--ink-soft);max-width:44ch;margin:0 auto}
+.privacy{margin-top:18px;font-size:14px;color:var(--teal-deep);border:1px solid var(--line);display:inline-block;padding:6px 14px;border-radius:999px;background:#fff}
+
+/* sections */
+.lens{margin-top:56px}
+.lens-tag{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.lens h2{font-size:26px;margin:6px 0 4px}
+.lens .lens-sub{color:var(--ink-soft);font-size:16px;margin-bottom:18px}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;margin-bottom:18px}
+.q h3{font-size:20px;font-family:"Alegreya Sans";font-weight:700;margin-bottom:4px}
+.q .hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
+.optional{font-size:13px;color:var(--ink-soft);font-style:italic}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:16px;transition:all .15s;position:relative;text-align:left}
+.chip small{display:block;font-size:12.5px;color:var(--ink-soft)}
+.chip:hover{border-color:var(--teal)}
+.chip.on{border-color:var(--teal);background:#EDF3F1;color:var(--teal-deep)}
+.chip .rank{position:absolute;top:-9px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* forced choice */
+.forced{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.forced .card{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:16px;cursor:pointer;font-size:16.5px;line-height:1.4;transition:all .15s}
+.forced .card:hover{border-color:var(--teal)}
+.forced .card.on{border-color:var(--teal);background:#EDF3F1;color:var(--teal-deep);font-weight:500}
+.forced-note{grid-column:1/-1;font-size:13px;color:var(--ink-soft);text-align:center;margin-top:2px}
+
+/* segmented (sliders) */
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 4px;font-size:13.5px;cursor:pointer;color:var(--ink-soft);transition:all .15s;font-family:inherit}
+.seg button:hover{border-color:var(--teal)}
+.seg button.on{border-color:var(--teal);background:#EDF3F1;color:var(--teal-deep);font-weight:700}
+.seg-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-top:6px}
+
+/* single-select rows */
+.rows{display:flex;flex-direction:column;gap:9px}
+.rows .chip{width:100%}
+
+textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:12px;font:inherit;font-size:16px;resize:vertical;min-height:66px;color:var(--ink)}
+textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+
+/* CTA */
+.cta{display:block;margin:52px auto 0;background:var(--teal);color:#fff;border:none;border-radius:12px;padding:16px 42px;font-size:19px;font-family:"Alegreya Sans";font-weight:700;cursor:pointer;transition:background .15s}
+.cta:hover{background:var(--teal-deep)}
+.cta:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed}
+.cta-note{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:10px}
+
+/* RESULTS */
+#results{display:none}
+.res-head{text-align:center;padding:64px 0 8px}
+.res-head h1{font-size:clamp(30px,6vw,40px)}
+.res-quote{max-width:46ch;margin:14px auto 0;color:var(--ink-soft);font-style:italic}
+.band{margin-top:48px}
+.band-label{font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px}
+.doors{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+
+.doorwrap{width:186px;perspective:900px}
+.door{width:100%;height:250px;border-radius:110px 110px 10px 10px;border:2px solid;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px;text-align:center;transition:transform .45s;transform-origin:left center;background:#fff}
+.doorwrap.open .door{transform:rotateY(-16deg)}
+.door .knob{position:absolute;right:14px;top:52%;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.75}
+.door .mode-tag{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.door-name{font-size:19px}
+.door .tap{position:absolute;bottom:14px;font-size:12px;color:var(--ink-soft)}
+.door.m-People{border-color:var(--people);color:var(--people);background:var(--people-tint)}
+.door.m-Ideas{border-color:var(--ideas);color:var(--ideas);background:var(--ideas-tint)}
+.door.m-Things{border-color:var(--things);color:var(--things);background:var(--things-tint)}
+.door-name{color:var(--ink)}
+
+.inside{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15.5px}
+.doorwrap.open .inside{display:block}
+.inside .essence{font-style:italic;color:var(--teal-deep);margin-bottom:10px}
+.inside ul{list-style:none}
+.inside li{padding-left:16px;position:relative;margin-bottom:7px;color:var(--ink)}
+.inside li::before{content:"—";position:absolute;left:0;color:var(--teal)}
+.inside .friction{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:14.5px}
+
+/* scoring table */
+details.score{margin-top:54px;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.score summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--teal-deep)}
+details.score .tbl{padding:0 18px 18px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:"Spline Sans Mono",monospace;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+th{color:var(--ink-soft);font-weight:500}
+td.n{text-align:right}
+
+/* footer */
+footer{margin-top:70px;text-align:center;font-size:13.5px;color:var(--ink-soft)}
+footer .tools{margin-top:10px;display:flex;gap:14px;justify-content:center}
+footer button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink-soft);cursor:pointer}
+footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
+
+@media (max-width:560px){.forced{grid-template-columns:1fr}.seg button{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.doorwrap.open .door{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"><b id="pbar"></b></div>
+
+<div class="wrap" id="intake">
+<header>
+  <div class="brand">IDWIL</div>
+  <h1>Twenty honest questions.<br>Then your doors.</h1>
+  <p>This isn't a personality test, and it won't read your résumé. It asks who you are when work goes right — then shows you the doors that fit.</p>
+  <div class="privacy">Your answers never leave this page.</div>
+</header>
+
+<div id="questions"></div>
+
+<button class="cta" id="go" disabled>Show my doors</button>
+<div class="cta-note" id="goNote">Answer the ranked values, the four either/ors, and the six dials to unlock.</div>
+
+<footer>
+  IDWIL · calibrated July 2026 · nothing here is uploaded, tracked, or stored
+  <div class="tools"><button onclick="randomFill()">Test: random profile</button></div>
+</footer>
+</div>
+
+<div class="wrap" id="results">
+  <div class="res-head">
+    <div class="brand mono" style="font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase">IDWIL</div>
+    <h1>Your doors</h1>
+    <div class="res-quote" id="q1echo"></div>
+  </div>
+  <div id="bands"></div>
+  <div class="res-quote" id="q20echo" style="margin-top:44px"></div>
+  <details class="score"><summary>How this was scored — nothing hidden</summary><div class="tbl" id="scoretbl"></div></details>
+  <footer>
+    Doors are hypotheses to test, not verdicts. · Your answers never left this page.
+    <div class="tools">
+      <button onclick="startOver()">Start over</button>
+      <button onclick="randomFill()">Test: random profile</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============ DOORS — synced from Notion Path Profiles, July 16 2026 (post Solving-split) ============ */
+const DOORS=[
+{p:"The Advocate",m:"People",v:["Fairness","Bigger Purpose","Helping"],c:["Out-front","High-stakes"],e:"You can't let an injustice sit; you organize until it moves."},
+{p:"The Analyst",m:"Ideas",v:["Solving (ideas)","Learning"],c:["Structure","Behind-the-scenes","Solo"],e:"You trust what the evidence says — and you love finding out what it says."},
+{p:"The Artisan",m:"Things",v:["Making","Beauty","Learning"],c:["Autonomy","Steady","Solo"],e:"You care about the craft long past the point most people stop noticing."},
+{p:"The Body Healer",m:"People",v:["Helping","Learning"],c:["Structure","Out-front"],e:"You help people live better in their own bodies."},
+{p:"The Builder / Maker",m:"Things",v:["Making","Solving (hands-on)"],c:["Autonomy","Steady","Behind-the-scenes"],e:"You're happiest when something exists at the end of the day that didn't exist that morning."},
+{p:"The Connector",m:"People",v:["Connecting","Helping"],c:["Out-front","Team"],e:"You make things happen by making people click."},
+{p:"The Cultivator",m:"Things",v:["Making","Bigger Purpose","Learning"],c:["Autonomy","Steady"],e:"You grow things — and you think in seasons, not sprints."},
+{p:"The Curator / Editor",m:"Ideas",v:["Beauty","Learning","Solving (ideas)"],c:["Autonomy","Behind-the-scenes"],e:"You have taste, and you make things better by deciding what stays."},
+{p:"The Designer",m:"Things",v:["Beauty","Solving (hands-on)","Making"],c:["Autonomy","Steady"],e:"You can't unsee how things could be more beautiful and more usable."},
+{p:"The Developer of People",m:"People",v:["Helping","Connecting","Bigger Purpose"],c:["Out-front","Team"],e:"You're most proud of the people you helped become more themselves."},
+{p:"The Financial Steward",m:"Ideas",v:["Helping","Solving (ideas)","Freedom"],c:["Structure","Behind-the-scenes"],e:"You bring calm and order to something most people find scary: money."},
+{p:"The Helper / Healer",m:"People",v:["Helping","Connecting"],c:["Steady","Out-front","Team"],e:"Your work feels right when someone leaves better than they arrived."},
+{p:"The Host",m:"People",v:["Helping","Beauty","Connecting"],c:["Out-front","Team","High-stakes"],e:"You create spaces where people feel cared for — and that's the whole art."},
+{p:"The Independent Builder",m:"Ideas",v:["Freedom","Making"],c:["Autonomy","High-stakes","Out-front"],e:"You'd rather own the whole thing, mess and all, than rent a role in someone else's."},
+{p:"The Knowledge-Seeker",m:"Ideas",v:["Learning","Solving (ideas)"],c:["Autonomy","Steady","Solo"],e:"You'd happily go deeper than anyone needs you to — because the depth is the point."},
+{p:"The Orchestrator",m:"People",v:["Making","Helping"],c:["Structure","Behind-the-scenes","Team"],e:"You bring order to chaos and make complicated things actually happen."},
+{p:"The Presenter",m:"People",v:["Connecting","Recognition"],c:["Out-front","High-stakes"],e:"You come alive with an audience, and you bring others along."},
+{p:"The Steward / Protector",m:"Things",v:["Helping","Bigger Purpose","Fairness"],c:["Structure","High-stakes"],e:"You feel responsible for keeping something precious safe."},
+{p:"The Storyteller",m:"Ideas",v:["Making","Connecting","Beauty"],c:["Autonomy","Behind-the-scenes"],e:"You turn the tangled into something people feel and remember."},
+{p:"The Strategist",m:"Ideas",v:["Solving (ideas)","Bigger Purpose"],c:["Autonomy","High-stakes"],e:"You see the whole board, and the move three steps ahead."},
+{p:"The Systems Caretaker",m:"Things",v:["Solving (hands-on)","Helping"],c:["Structure","Behind-the-scenes"],e:"You take deep satisfaction in things running smoothly — because you're the reason they do."},
+{p:"The Teacher / Guide",m:"People",v:["Helping","Learning"],c:["Out-front","Structure"],e:"You light up when a concept clicks behind someone's eyes."},
+{p:"The Translator / Bridge",m:"People",v:["Connecting","Solving (people)","Helping"],c:["Team","Out-front"],e:"You stand between two worlds and make them understand each other."},
+{p:"The Truth-Seeker",m:"Ideas",v:["Fairness","Learning","Bigger Purpose"],c:["Autonomy","High-stakes"],e:"You need to know what's really going on, and you won't look away."},
+{p:"The Wayfinder / Coach",m:"People",v:["Helping","Connecting","Bigger Purpose"],c:["Autonomy","Out-front"],e:"You help people find their own direction."}];
+
+/* axis tags — from Questions DB notes (Q6.1 / Q6.2) */
+const SPECIALIST=["The Knowledge-Seeker","The Artisan","The Analyst","The Curator / Editor"];
+const GENERALIST=["The Connector","The Translator / Bridge","The Strategist","The Independent Builder"];
+const INTIMATE=["The Helper / Healer","The Wayfinder / Coach","The Body Healer","The Developer of People"];
+const SYSTEMIC=["The Advocate","The Strategist","The Storyteller","The Truth-Seeker"];
+
+/* values — Q2 options incl. the July 2026 Solving split (verb-led) */
+const VALUES=[
+["Making it work","solving hands-on — building, fixing, engineering","Solving (hands-on)"],
+["Figuring it out","solving by thinking — analyzing, strategizing","Solving (ideas)"],
+["Untangling situations","solving between people — mediating, diagnosing","Solving (people)"],
+["Making","bringing tangible things into being","Making"],
+["Helping","easing someone's burden","Helping"],
+["Connecting","bringing people together","Connecting"],
+["Learning","mastery, depth, growth","Learning"],
+["Beauty","creating things that delight","Beauty"],
+["Fairness","righting wrongs","Fairness"],
+["Freedom","autonomy over your time and choices","Freedom"],
+["Bigger Purpose","contributing to a mission","Bigger Purpose"],
+["Recognition","being seen for good work","Recognition"]];
+
+/* energizers / drainers — activity vignettes from the Energy lens */
+const ENERGIZERS=[
+["Sketching ideas for something new",{mode:"Ideas"}],
+["Building or fixing something with your hands",{mode:"Things",v:["Making","Solving (hands-on)"]}],
+["A long conversation that goes somewhere real",{mode:"People",v:["Connecting"]}],
+["Digging through a problem until it cracks",{v:["Solving (ideas)"]}],
+["Getting a messy plan organized",{c:["Structure"]}],
+["Looking after someone or something",{v:["Helping"]}],
+["Being on, in front of people",{c:["Out-front"],v:["Recognition"]}],
+["Polishing something until it's exactly right",{v:["Beauty"]}],
+["Teaching someone how to do a thing you love",{v:["Helping","Learning"]}]];
+const DRAINERS=[
+["Meetings about meetings",{c:["Team","Structure"]}],
+["Coordinating other people's work",{c:["Team"]}],
+["Working alone all day",{c:["Solo"]}],
+["Being the center of attention",{c:["Out-front"]}],
+["Repetitive execution of someone else's plan",{c:["Structure"]}],
+["Long heads-down detail work",{c:["Behind-the-scenes"]}],
+["Fussing over how things look",{v:["Beauty"]}],
+["High-pressure deadlines",{c:["High-stakes"]}],
+["Constant small talk",{c:["Team"]}]];
+
+/* ============ STATE ============ */
+const S={ranked:[],loss:[],energy:[],play:[],drain:[],reach:null,f61:null,f62:null,f63:null,f64:null,
+mode:null,q8:null,q9:2,q10:2,q11:2,q12:2,q13:null,q16:null,open:{}};
+const REQ=()=>S.ranked.length===3&&S.f61&&S.f62&&S.f63&&S.f64&&S.mode!==null&&[S.q9,S.q10,S.q11,S.q12].every(x=>x!==null);
+
+/* ============ RENDER INTAKE ============ */
+const Q=document.getElementById('questions');
+function chipGrid(id,opts,max,ranked){
+  return `<div class="chips" id="${id}">`+opts.map((o,i)=>
+    `<button class="chip" data-i="${i}" onclick="tap('${id}',${i},${max},${ranked})">${o[0]}<small>${o[1]}</small></button>`).join('')+`</div>`;
+}
+function forced(id,a,b){return `<div class="forced" id="${id}">
+  <div class="card" onclick="pick('${id}','a')">${a}</div>
+  <div class="card" onclick="pick('${id}','b')">${b}</div>
+  <div class="forced-note">You have to choose — that's the point.</div></div>`;}
+function seg(id,left,right,mid){
+  const labels=[left,"lean "+left.split(' ')[0].toLowerCase(),mid||"in between","lean "+right.split(' ')[0].toLowerCase(),right];
+  return `<div class="seg" id="${id}">`+labels.map((l,i)=>`<button onclick="dial('${id}',${i})" data-i="${i}">${l}</button>`).join('')+`</div>`;
+}
+function rows(id,opts){return `<div class="rows" id="${id}">`+opts.map((o,i)=>
+  `<button class="chip" onclick="row('${id}',${i})" data-i="${i}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')+`</div>`;}
+function openQ(key,ph){return `<textarea placeholder="${ph}" oninput="S.open['${key}']=this.value"></textarea>`;}
+
+Q.innerHTML=`
+<div class="lens"><div class="lens-tag">To begin</div><h2>Where you're standing</h2>
+<div class="q"><h3>What's bringing you here right now?</h3><div class="hint optional">Optional — a sentence is plenty. It comes back at the end.</div>${openQ('q1',"e.g. I'm good at my job and it's making me miserable…")}</div></div>
+
+<div class="lens"><div class="lens-tag">Lens 1 · Values</div><h2>What work is for</h2>
+<div class="lens-sub">The why beneath the work. A path that violates your top values feels hollow no matter what it pays.</div>
+<div class="q"><h3>A workday left you genuinely good. What made it good?</h3><div class="hint">Tap your top <b>three, in order</b> — 1 matters most. Order counts.</div>${chipGrid('ranked',VALUES,3,true)}</div>
+<div class="q"><h3>Which of these would feel like a real <i>loss</i> to give up?</h3><div class="hint">Up to three. Losing something tells the truth that wanting sometimes hides.</div>${chipGrid('loss',VALUES,3,false)}</div>
+<div class="q"><h3>Help a few people deeply — or help many people a little?</h3>${forced('f62',"A few, deeply. I want to see the change in a person I know.","Many, a little. I want the ripple to reach people I'll never meet.")}</div></div>
+
+<div class="lens"><div class="lens-tag">Lens 2 · Energy</div><h2>What lights you up, what drains you</h2>
+<div class="lens-sub">Measured by activity, never adjective. A path that drains you daily fails regardless of pay.</div>
+<div class="q"><h3>Which of these would you happily lose track of time doing?</h3><div class="hint">Pick any that ring true.</div>${chipGrid('energy',ENERGIZERS,9,false)}</div>
+<div class="q"><h3>Which of these drains you the fastest?</h3><div class="hint">Be honest — this is a down-weight, and it's powerful.</div>${chipGrid('drain',DRAINERS,9,false)}</div>
+<div class="q"><h3>Which feels more like <i>play</i> than work?</h3><div class="hint">Same list, different question. Pick what you'd do on a free Saturday.</div>${chipGrid('play',ENERGIZERS,9,false)}</div></div>
+
+<div class="lens"><div class="lens-tag">Lens 3 · Working mode</div><h2>People, ideas, or things</h2>
+<div class="q"><h3>At your best, are you more in your head, with people, or with your hands?</h3>
+<div class="rows" id="mode">
+<button class="chip" onclick="row('mode',0)" data-i="0">In my head<small>concepts, analysis, imagination</small></button>
+<button class="chip" onclick="row('mode',1)" data-i="1">With people<small>conversation, relationships, coordination</small></button>
+<button class="chip" onclick="row('mode',2)" data-i="2">With my hands<small>building, fixing, the tangible</small></button>
+<button class="chip" onclick="row('mode',3)" data-i="3">Honestly, it depends<small>the other answers will decide</small></button></div></div>
+<div class="q"><h3>A new project lands on your desk. Which part do you reach for first?</h3>
+${rows('reach',[["The idea","what could this become?"],["The people","who needs to be in the room?"],["The making","let me get my hands on it"],["The analysis","what does the data say?"],["The polish","let me make it right"]])}</div>
+<div class="q"><h3>Best in the world at one thing — or good at many and never bored?</h3>${forced('f61',"One thing, all the way down. Depth is the point.","Many things. Range is the point — and boredom is the enemy.")}</div>
+<div class="q"><h3>Quietly perfecting something on your own, or talking an idea through?</h3>
+${rows('q8',[["Quietly perfecting, solo",""],["Talking it through with someone",""],["Both, depending",""]])}</div></div>
+
+<div class="lens"><div class="lens-tag">Lens 4 · Conditions</div><h2>The room you thrive in</h2>
+<div class="lens-sub">The same job in the wrong conditions is the wrong job — often the real, unnamed reason a "good" career felt bad.</div>
+<div class="q"><h3>Steady and deep, or fast and high-stakes?</h3>${seg('q9',"Steady & deep","Fast & high-stakes")}</div>
+<div class="q"><h3>Out front and visible, or behind the scenes making it work?</h3>${seg('q10',"Out front","Behind the scenes")}</div>
+<div class="q"><h3>Solo focus, or team energy?</h3>${seg('q11',"Solo focus","Team energy")}</div>
+<div class="q"><h3>Clear structure, or open space to figure it out yourself?</h3>${seg('q12',"Clear structure","Open space")}</div>
+<div class="q"><h3>The visible name on the work — or the quiet force behind it?</h3>${forced('f64',"The visible name. Credit matters to me, and that's allowed.","The quiet force. I'd rather the work speak while I keep moving.")}</div>
+<div class="q"><h3>Your ideal week has more of…</h3>
+${rows('q16',[["Deep focus blocks",""],["Varied, fast-paced days",""],["Lots of people time",""],["Hands-on project time",""]])}</div></div>
+
+<div class="lens"><div class="lens-tag">Lens 5 · Role of work</div><h2>Identity, or container</h2>
+<div class="lens-sub">Neither is better. But getting this wrong sends container people to all-consuming callings — and expression people to "just get a steady job."</div>
+<div class="q"><h3>Deeply meaningful work that asks a lot of you — or pleasant work that frees you for the rest of life?</h3>${forced('f63',"Meaningful and demanding. I want work worth being consumed by.","Pleasant and freeing. Work funds a life; the life is the point.")}</div>
+<div class="q"><h3>Work should mostly be…</h3>
+${rows('q13',[["An expression of who I am",""],["A stable container that funds a full life",""],["Somewhere in between",""]])}</div>
+<div class="q"><h3>What do you want work to make room for in your life?</h3><div class="hint optional">Optional.</div>${openQ('q14',"family dinners, the garage, long trips…")}</div></div>
+
+<div class="lens"><div class="lens-tag">To close</div><h2>In your own words</h2>
+<div class="lens-sub">Not scored. These make the result yours instead of anyone's.</div>
+<div class="q"><h3>What are you good at that people come to you for?</h3>${openQ('q18',"…")}</div>
+<div class="q"><h3>If money and judgment didn't matter, how would you spend your time?</h3>${openQ('q19',"…")}</div>
+<div class="q"><h3>A time you felt most like yourself — what were you doing?</h3><div class="hint optional">A job, a project, a volunteer thing, a hobby. The richest signal on this page.</div>${openQ('q20',"…")}</div></div>
+`;
+
+/* ============ INTERACTIONS ============ */
+function tap(id,i,max,ranked){
+  const arr=S[id==='ranked'?'ranked':id];
+  const ix=arr.indexOf(i);
+  if(ix>-1)arr.splice(ix,1);else{if(arr.length>=max){if(ranked)return;arr.shift();}arr.push(i);}
+  document.querySelectorAll(`#${id} .chip`).forEach(ch=>{
+    const n=+ch.dataset.i,r=arr.indexOf(n);
+    ch.classList.toggle('on',r>-1);
+    const old=ch.querySelector('.rank');if(old)old.remove();
+    if(ranked&&r>-1){const b=document.createElement('span');b.className='rank';b.textContent=r+1;ch.appendChild(b);}
+  });gate();}
+function pick(id,side){S[id]=side;document.querySelectorAll(`#${id} .card`).forEach((c,i)=>c.classList.toggle('on',(i===0)===(side==='a')));gate();}
+function dial(id,i){S[id]=i;document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gate();}
+function row(id,i){S[id]=i;document.querySelectorAll(`#${id} .chip`).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gate();}
+function gate(){
+  const done=[S.ranked.length===3,!!S.f61,!!S.f62,!!S.f63,!!S.f64,S.mode!==null,S.q8!==null,S.reach!==null,S.q13!==null,S.q16!==null].filter(Boolean).length;
+  document.getElementById('pbar').style.width=(done/10*100)+'%';
+  const ok=REQ();document.getElementById('go').disabled=!ok;
+  document.getElementById('goNote').textContent=ok?"Ready when you are.":"Answer the ranked values, the four either/ors, and the six dials to unlock.";
+}
+/* dials default to middle visually */
+['q9','q10','q11','q12'].forEach(id=>dial(id,2));
+
+/* ============ SCORING — mirrors the July 2026 calibrated engine ============ */
+function computeProfile(){
+  const W={}; // value weights
+  S.ranked.forEach((vi,r)=>W[VALUES[vi][2]]=(W[VALUES[vi][2]]||0)+[5,3,2][r]);
+  S.loss.forEach(vi=>W[VALUES[vi][2]]=(W[VALUES[vi][2]]||0)+1);
+  if(S.f63==='a')W["Bigger Purpose"]=(W["Bigger Purpose"]||0)+3;else if(S.f63==='b')W["Freedom"]=(W["Freedom"]||0)+3;
+  if(S.f64==='a')W["Recognition"]=(W["Recognition"]||0)+3;
+  const mode=[null,"Ideas","People","Things",null][S.mode+1]??null;
+  const primary=S.mode===0?"Ideas":S.mode===1?"People":S.mode===2?"Things":null;
+  const secondary=["Ideas","People","Things","Ideas","Things"][S.reach]||null;
+  const condPos=new Set(),condDrain=new Set();
+  const dialMap=[["Steady","High-stakes"],["Out-front","Behind-the-scenes"],["Solo","Team"],["Structure","Autonomy"]];
+  [S.q9,S.q10,S.q11,S.q12].forEach((v,i)=>{if(v<=1)condPos.add(dialMap[i][0]);if(v>=3)condPos.add(dialMap[i][1]);});
+  if(S.q8===0)condPos.add("Solo");if(S.q8===1)condPos.add("Team");
+  if(S.f64==='a')condPos.add("Out-front");if(S.f64==='b')condPos.add("Behind-the-scenes");
+  if(S.q16===0)condPos.add("Solo");if(S.q16===1)condPos.add("High-stakes");if(S.q16===2)condPos.add("Team");
+  const energyV=new Set(),energyC=new Set();let energyModes={};
+  [...S.energy,...S.play].forEach(i=>{const fx=ENERGIZERS[i][1];(fx.v||[]).forEach(v=>energyV.add(v));(fx.c||[]).forEach(c=>energyC.add(c));if(fx.mode)energyModes[fx.mode]=(energyModes[fx.mode]||0)+1;});
+  const drainV=new Set();
+  S.drain.forEach(i=>{const fx=DRAINERS[i][1];(fx.c||[]).forEach(c=>condDrain.add(c));(fx.v||[]).forEach(v=>drainV.add(v));});
+  return {W,primary,secondary,condPos,condDrain,energyV,energyC,energyModes,drainV};
+}
+function scoreDoor(d,P){
+  const rowsOut=[];let s=0;
+  if(P.primary&&d.m===P.primary){s+=6;rowsOut.push(["mode: primary "+d.m,6]);}
+  else if(P.secondary&&d.m===P.secondary){s+=3;rowsOut.push(["mode: secondary "+d.m,3]);}
+  d.v.forEach(v=>{if(P.W[v]){const pts=+(4*Math.min(P.W[v],6)/5).toFixed(1);s+=pts;rowsOut.push(["value: "+v,pts]);}});
+  d.v.forEach(v=>{if(P.energyV.has(v)&&!P.W[v]){s+=1;rowsOut.push(["energizer echo: "+v,1]);}});
+  d.v.forEach(v=>{if(P.drainV.has(v)){s-=2;rowsOut.push(["drainer: "+v,-2]);}});
+  d.c.forEach(c=>{if(P.condPos.has(c)){s+=2;rowsOut.push(["condition: "+c,2]);}if(P.condDrain.has(c)){s-=3;rowsOut.push(["drains you: "+c,-3]);}});
+  if(S.f61==='a'){if(SPECIALIST.includes(d.p)){s+=3;rowsOut.push(["depth choice",3]);}if(GENERALIST.includes(d.p)){s-=3;rowsOut.push(["depth choice",-3]);}}
+  if(S.f61==='b'){if(GENERALIST.includes(d.p)){s+=3;rowsOut.push(["breadth choice",3]);}if(SPECIALIST.includes(d.p)){s-=3;rowsOut.push(["breadth choice",-3]);}}
+  if(S.f62==='a'){if(INTIMATE.includes(d.p)){s+=3;rowsOut.push(["few-deeply choice",3]);}if(SYSTEMIC.includes(d.p)){s-=3;rowsOut.push(["few-deeply choice",-3]);}}
+  if(S.f62==='b'){if(SYSTEMIC.includes(d.p)){s+=3;rowsOut.push(["at-scale choice",3]);}if(INTIMATE.includes(d.p)){s-=3;rowsOut.push(["at-scale choice",-3]);}}
+  return {s:+s.toFixed(1),rows:rowsOut};
+}
+const RANKWORD=["first","second","third"];
+const CONDWORD={"Autonomy":"open space to figure things out","Steady":"steady, deep work","Behind-the-scenes":"working behind the scenes","Solo":"solo focus","Team":"team energy","Out-front":"being out front","Structure":"clear structure","High-stakes":"stakes and speed"};
+function whyLines(d,P){
+  const out=[];
+  S.ranked.forEach((vi,r)=>{const tok=VALUES[vi][2];if(d.v.includes(tok))out.push(`You put “${VALUES[vi][0]}” ${RANKWORD[r]}. This door is built on it.`);});
+  if(P.primary&&d.m===P.primary)out.push(`Your center of gravity is ${d.m.toLowerCase()} — so is this door's.`);
+  const condHits=d.c.filter(c=>P.condPos.has(c)).slice(0,2);
+  if(condHits.length)out.push(`It runs on ${condHits.map(c=>CONDWORD[c]).join(" and ")} — the conditions you chose.`);
+  if(S.f61==='a'&&SPECIALIST.includes(d.p))out.push(`You chose depth over breadth. This is a depth door.`);
+  if(S.f61==='b'&&GENERALIST.includes(d.p))out.push(`You chose range over depth. This door rewards range.`);
+  if(S.f62==='a'&&INTIMATE.includes(d.p))out.push(`You'd rather help a few deeply. Here, you would.`);
+  if(S.f62==='b'&&SYSTEMIC.includes(d.p))out.push(`You'd rather reach many. This door scales.`);
+  const eHit=[...S.energy,...S.play].map(i=>ENERGIZERS[i]).find(e=>(e[1].v||[]).some(v=>d.v.includes(v)));
+  if(eHit)out.push(`You lose track of time ${eHit[0].toLowerCase()} — that's the daily texture here.`);
+  return out.slice(0,4);
+}
+function frictionLine(d,P){
+  const drain=d.c.find(c=>P.condDrain.has(c));
+  if(drain)return `Worth knowing: this door's daily life includes ${CONDWORD[drain]} — which you flagged as a drain. If you open it, find the version without that.`;
+  const opp={"Solo":"Team","Team":"Solo","Out-front":"Behind-the-scenes","Behind-the-scenes":"Out-front","Structure":"Autonomy","Autonomy":"Structure","Steady":"High-stakes","High-stakes":"Steady"};
+  const clash=d.c.find(c=>P.condPos.has(opp[c]));
+  if(clash)return `Worth knowing: this door leans ${CONDWORD[clash]}; you leaned the other way. A fit — if you can shape the conditions.`;
+  return `No door is free. Ask someone living behind this one what it costs.`;
+}
+
+/* ============ RESULTS ============ */
+function showResults(){
+  const P=computeProfile();
+  const scored=DOORS.map(d=>({d,...scoreDoor(d,P)})).sort((a,b)=>b.s-a.s);
+  const top=scored[0].s;
+  const used=new Set();
+  const strong=scored.filter(x=>x.s>=top-2.5).slice(0,2);strong.forEach(x=>used.add(x.d.p));
+  const explore=scored.filter(x=>!used.has(x.d.p)&&x.s>=Math.max(top*0.55,5)).slice(0,3);explore.forEach(x=>used.add(x.d.p));
+  const surprise=scored.find(x=>!used.has(x.d.p)&&x.s>0&&(!P.primary||x.d.m!==P.primary));
+  const bands=[["Strong resonance",strong],["Worth exploring",explore]];
+  if(surprise)bands.push(["A surprising possibility",[surprise]]);
+  const B=document.getElementById('bands');B.innerHTML='';
+  bands.forEach(([label,list])=>{
+    if(!list.length)return;
+    const sec=document.createElement('div');sec.className='band';
+    sec.innerHTML=`<div class="band-label">${label}</div><div class="doors">`+list.map(x=>doorHTML(x,P)).join('')+`</div>`;
+    B.appendChild(sec);});
+  const q1=(S.open.q1||'').trim();
+  document.getElementById('q1echo').textContent=q1?`You said: “${q1}”`:'';
+  const q20=(S.open.q20||'').trim();
+  document.getElementById('q20echo').innerHTML=q20?`When you felt most like yourself, you were: <i>“${q20}”</i><br>Hold that next to these doors. The right one should rhyme with it.`:'';
+  const tb=document.getElementById('scoretbl');
+  tb.innerHTML=`<table><tr><th>door</th><th>signal</th><th class="n">points</th><th class="n">total</th></tr>`+
+    scored.slice(0,6).map(x=>x.rows.map((r,i)=>`<tr><td>${i===0?x.d.p:''}</td><td>${r[0]}</td><td class="n">${r[1]>0?'+':''}${r[1]}</td><td class="n">${i===0?x.s:''}</td></tr>`).join('')).join('')+`</table>`;
+  document.getElementById('intake').style.display='none';
+  document.getElementById('results').style.display='block';
+  window.scrollTo({top:0});
+}
+function doorHTML(x,P){
+  const d=x.d;
+  return `<div class="doorwrap" onclick="this.classList.toggle('open')">
+    <div class="door m-${d.m}"><span class="knob"></span>
+      <div class="mode-tag">${d.m}</div><div class="door-name">${d.p}</div>
+      <span class="tap">tap to open</span></div>
+    <div class="inside"><div class="essence">${d.e}</div>
+      <ul>${whyLines(d,P).map(l=>`<li>${l}</li>`).join('')}</ul>
+      <div class="friction">${frictionLine(d,P)}</div></div></div>`;
+}
+document.getElementById('go').onclick=showResults;
+function startOver(){location.reload();}
+
+/* ============ RANDOM PROFILE (tester) ============ */
+function randomFill(){
+  const r=n=>Math.floor(Math.random()*n);
+  S.ranked=[];while(S.ranked.length<3){const i=r(VALUES.length);if(!S.ranked.includes(i))S.ranked.push(i);}
+  S.loss=[S.ranked[0]];S.energy=[r(9),r(9)];S.play=[r(9)];S.drain=[r(9),r(9)];
+  S.reach=r(5);S.mode=r(3);S.q8=r(3);S.q9=r(5);S.q10=r(5);S.q11=r(5);S.q12=r(5);S.q13=r(3);S.q16=r(4);
+  S.f61=Math.random()<.5?'a':'b';S.f62=Math.random()<.5?'a':'b';S.f63=Math.random()<.5?'a':'b';S.f64=Math.random()<.5?'a':'b';
+  S.open={q1:"(random test profile)"};
+  showResults();
+}
+</script>
+</body>
+</html>
