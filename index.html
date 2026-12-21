@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IDWIL — Find your doors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FAF7F2; --ink:#20302F; --ink-soft:#54615F; --line:#E4DDD2;
@@ -13,13 +11,16 @@
   --people:#B65C4B; --ideas:#5B5EA6; --things:#A87A2A;
   --people-tint:#F6EAE6; --ideas-tint:#EBEBF4; --things-tint:#F4EDDD;
   --radius:14px;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-serif:Georgia,"Times New Roman",serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Alegreya Sans",system-ui,sans-serif;font-size:18px;line-height:1.55}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.55}
 .wrap{max-width:660px;margin:0 auto;padding:0 20px 90px}
-h1,h2,h3,.door-name{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
-.mono{font-family:"Spline Sans Mono",monospace}
+h1,h2,h3,.door-name{font-family:var(--f-serif);font-weight:400;line-height:1.15}
+.mono{font-family:var(--f-mono)}
 
 /* progress */
 #progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:10}
@@ -27,18 +28,18 @@ h1,h2,h3,.door-name{font-family:"Young Serif",Georgia,serif;font-weight:400;line
 
 /* header */
 header{padding:64px 0 12px;text-align:center}
-header .brand{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
+header .brand{font-family:var(--f-mono);font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
 header h1{font-size:clamp(30px,6vw,42px);margin:14px 0 10px}
 header p{color:var(--ink-soft);max-width:44ch;margin:0 auto}
 .privacy{margin-top:18px;font-size:14px;color:var(--teal-deep);border:1px solid var(--line);display:inline-block;padding:6px 14px;border-radius:999px;background:#fff}
 
 /* sections */
 .lens{margin-top:56px}
-.lens-tag{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.lens-tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .lens h2{font-size:26px;margin:6px 0 4px}
 .lens .lens-sub{color:var(--ink-soft);font-size:16px;margin-bottom:18px}
 .q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;margin-bottom:18px}
-.q h3{font-size:20px;font-family:"Alegreya Sans";font-weight:700;margin-bottom:4px}
+.q h3{font-size:20px;font-family:inherit;font-weight:700;margin-bottom:4px}
 .q .hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
 .optional{font-size:13px;color:var(--ink-soft);font-style:italic}
 
@@ -72,7 +73,7 @@ textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background
 textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
 
 /* CTA */
-.cta{display:block;margin:52px auto 0;background:var(--teal);color:#fff;border:none;border-radius:12px;padding:16px 42px;font-size:19px;font-family:"Alegreya Sans";font-weight:700;cursor:pointer;transition:background .15s}
+.cta{display:block;margin:52px auto 0;background:var(--teal);color:#fff;border:none;border-radius:12px;padding:16px 42px;font-size:19px;font-family:inherit;font-weight:700;cursor:pointer;transition:background .15s}
 .cta:hover{background:var(--teal-deep)}
 .cta:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed}
 .cta-note{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:10px}
@@ -83,14 +84,14 @@ textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
 .res-head h1{font-size:clamp(30px,6vw,40px)}
 .res-quote{max-width:46ch;margin:14px auto 0;color:var(--ink-soft);font-style:italic}
 .band{margin-top:48px}
-.band-label{font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px}
+.band-label{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px}
 .doors{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
 
 .doorwrap{width:186px;perspective:900px}
 .door{width:100%;height:250px;border-radius:110px 110px 10px 10px;border:2px solid;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px;text-align:center;transition:transform .45s;transform-origin:left center;background:#fff}
 .doorwrap.open .door{transform:rotateY(-16deg)}
 .door .knob{position:absolute;right:14px;top:52%;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.75}
-.door .mode-tag{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.door .mode-tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .door-name{font-size:19px}
 .door .tap{position:absolute;bottom:14px;font-size:12px;color:var(--ink-soft)}
 .door.m-People{border-color:var(--people);color:var(--people);background:var(--people-tint)}
@@ -110,7 +111,7 @@ textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
 details.score{margin-top:54px;border:1px solid var(--line);border-radius:12px;background:#fff}
 details.score summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--teal-deep)}
 details.score .tbl{padding:0 18px 18px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-family:"Spline Sans Mono",monospace;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:12.5px}
 th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
 th{color:var(--ink-soft);font-weight:500}
 td.n{text-align:right}
@@ -121,6 +122,8 @@ footer .tools{margin-top:10px;display:flex;gap:14px;justify-content:center}
 footer button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink-soft);cursor:pointer}
 footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
 
+.testonly{display:none}
+body.test .testonly{display:inline-block}
 @media (max-width:560px){.forced{grid-template-columns:1fr}.seg button{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.doorwrap.open .door{transform:none}html{scroll-behavior:auto}}
 </style>
@@ -131,7 +134,7 @@ footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
 <div class="wrap" id="intake">
 <header>
   <div class="brand">IDWIL</div>
-  <h1>Twenty honest questions.<br>Then your doors.</h1>
+  <h1>Twenty-three honest questions.<br>Then your doors.</h1>
   <p>This isn't a personality test, and it won't read your résumé. It asks who you are when work goes right — then shows you the doors that fit.</p>
   <div class="privacy">Your answers never leave this page.</div>
 </header>
@@ -139,11 +142,11 @@ footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
 <div id="questions"></div>
 
 <button class="cta" id="go" disabled>Show my doors</button>
-<div class="cta-note" id="goNote">Answer the ranked values, the four either/ors, and the six dials to unlock.</div>
+<div class="cta-note" id="goNote">Answer the ranked values, the four either/ors, and head / people / hands to unlock. The four dials start in the middle.</div>
 
 <footer>
-  IDWIL · calibrated July 2026 · nothing here is uploaded, tracked, or stored
-  <div class="tools"><button onclick="randomFill()">Test: random profile</button></div>
+  IDWIL · built 2026-12-21 from Notion · nothing here is uploaded, tracked, or stored
+  <div class="tools"><button class="testonly" onclick="randomFill()">Test: random profile</button></div>
 </footer>
 </div>
 
@@ -152,6 +155,7 @@ footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
     <div class="brand mono" style="font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase">IDWIL</div>
     <h1>Your doors</h1>
     <div class="res-quote" id="q1echo"></div>
+    <div class="res-quote" id="roleNote" style="font-style:normal;font-size:15px"></div>
   </div>
   <div id="bands"></div>
   <div class="res-quote" id="q20echo" style="margin-top:44px"></div>
@@ -160,45 +164,49 @@ footer button:hover{border-color:var(--teal);color:var(--teal-deep)}
     Doors are hypotheses to test, not verdicts. · Your answers never left this page.
     <div class="tools">
       <button onclick="startOver()">Start over</button>
-      <button onclick="randomFill()">Test: random profile</button>
+      <button class="testonly" onclick="randomFill()">Test: random profile</button>
     </div>
   </footer>
 </div>
 
 <script>
-/* ============ DOORS — synced from Notion Path Profiles, July 16 2026 (post Solving-split) ============ */
-const DOORS=[
-{p:"The Advocate",m:"People",v:["Fairness","Bigger Purpose","Helping"],c:["Out-front","High-stakes"],e:"You can't let an injustice sit; you organize until it moves."},
-{p:"The Analyst",m:"Ideas",v:["Solving (ideas)","Learning"],c:["Structure","Behind-the-scenes","Solo"],e:"You trust what the evidence says — and you love finding out what it says."},
-{p:"The Artisan",m:"Things",v:["Making","Beauty","Learning"],c:["Autonomy","Steady","Solo"],e:"You care about the craft long past the point most people stop noticing."},
-{p:"The Body Healer",m:"People",v:["Helping","Learning"],c:["Structure","Out-front"],e:"You help people live better in their own bodies."},
-{p:"The Builder / Maker",m:"Things",v:["Making","Solving (hands-on)"],c:["Autonomy","Steady","Behind-the-scenes"],e:"You're happiest when something exists at the end of the day that didn't exist that morning."},
-{p:"The Connector",m:"People",v:["Connecting","Helping"],c:["Out-front","Team"],e:"You make things happen by making people click."},
-{p:"The Cultivator",m:"Things",v:["Making","Bigger Purpose","Learning"],c:["Autonomy","Steady"],e:"You grow things — and you think in seasons, not sprints."},
-{p:"The Curator / Editor",m:"Ideas",v:["Beauty","Learning","Solving (ideas)"],c:["Autonomy","Behind-the-scenes"],e:"You have taste, and you make things better by deciding what stays."},
-{p:"The Designer",m:"Things",v:["Beauty","Solving (hands-on)","Making"],c:["Autonomy","Steady"],e:"You can't unsee how things could be more beautiful and more usable."},
-{p:"The Developer of People",m:"People",v:["Helping","Connecting","Bigger Purpose"],c:["Out-front","Team"],e:"You're most proud of the people you helped become more themselves."},
-{p:"The Financial Steward",m:"Ideas",v:["Helping","Solving (ideas)","Freedom"],c:["Structure","Behind-the-scenes"],e:"You bring calm and order to something most people find scary: money."},
-{p:"The Helper / Healer",m:"People",v:["Helping","Connecting"],c:["Steady","Out-front","Team"],e:"Your work feels right when someone leaves better than they arrived."},
-{p:"The Host",m:"People",v:["Helping","Beauty","Connecting"],c:["Out-front","Team","High-stakes"],e:"You create spaces where people feel cared for — and that's the whole art."},
-{p:"The Independent Builder",m:"Ideas",v:["Freedom","Making"],c:["Autonomy","High-stakes","Out-front"],e:"You'd rather own the whole thing, mess and all, than rent a role in someone else's."},
-{p:"The Knowledge-Seeker",m:"Ideas",v:["Learning","Solving (ideas)"],c:["Autonomy","Steady","Solo"],e:"You'd happily go deeper than anyone needs you to — because the depth is the point."},
-{p:"The Orchestrator",m:"People",v:["Making","Helping"],c:["Structure","Behind-the-scenes","Team"],e:"You bring order to chaos and make complicated things actually happen."},
-{p:"The Presenter",m:"People",v:["Connecting","Recognition"],c:["Out-front","High-stakes"],e:"You come alive with an audience, and you bring others along."},
-{p:"The Steward / Protector",m:"Things",v:["Helping","Bigger Purpose","Fairness"],c:["Structure","High-stakes"],e:"You feel responsible for keeping something precious safe."},
-{p:"The Storyteller",m:"Ideas",v:["Making","Connecting","Beauty"],c:["Autonomy","Behind-the-scenes"],e:"You turn the tangled into something people feel and remember."},
-{p:"The Strategist",m:"Ideas",v:["Solving (ideas)","Bigger Purpose"],c:["Autonomy","High-stakes"],e:"You see the whole board, and the move three steps ahead."},
-{p:"The Systems Caretaker",m:"Things",v:["Solving (hands-on)","Helping"],c:["Structure","Behind-the-scenes"],e:"You take deep satisfaction in things running smoothly — because you're the reason they do."},
-{p:"The Teacher / Guide",m:"People",v:["Helping","Learning"],c:["Out-front","Structure"],e:"You light up when a concept clicks behind someone's eyes."},
-{p:"The Translator / Bridge",m:"People",v:["Connecting","Solving (people)","Helping"],c:["Team","Out-front"],e:"You stand between two worlds and make them understand each other."},
-{p:"The Truth-Seeker",m:"Ideas",v:["Fairness","Learning","Bigger Purpose"],c:["Autonomy","High-stakes"],e:"You need to know what's really going on, and you won't look away."},
-{p:"The Wayfinder / Coach",m:"People",v:["Helping","Connecting","Bigger Purpose"],c:["Autonomy","Out-front"],e:"You help people find their own direction."}];
+/* tester tools only appear with ?test in the URL */
+if(new URLSearchParams(location.search).has("test"))document.body.classList.add("test");
 
-/* axis tags — from Questions DB notes (Q6.1 / Q6.2) */
-const SPECIALIST=["The Knowledge-Seeker","The Artisan","The Analyst","The Curator / Editor"];
-const GENERALIST=["The Connector","The Translator / Bridge","The Strategist","The Independent Builder"];
-const INTIMATE=["The Helper / Healer","The Wayfinder / Coach","The Body Healer","The Developer of People"];
-const SYSTEMIC=["The Advocate","The Strategist","The Storyteller","The Truth-Seeker"];
+/* ============ DOORS — from Notion Path Profiles, snapshot 2026-12-21 ============ */
+const DOORS=[
+{"p": "The Advocate", "m": "People", "v": ["Fairness", "Bigger Purpose", "Helping"], "c": ["Out-front", "High-stakes"], "e": "You can't let an injustice sit; you organize until it moves."},
+{"p": "The Analyst", "m": "Ideas", "v": ["Solving (ideas)", "Learning"], "c": ["Structure", "Behind-the-scenes", "Solo"], "e": "You trust what the evidence says — and you love finding out what it says."},
+{"p": "The Artisan", "m": "Things", "v": ["Making", "Beauty", "Learning"], "c": ["Autonomy", "Steady", "Solo"], "e": "You care about the craft long past the point most people stop noticing."},
+{"p": "The Body Healer", "m": "People", "v": ["Helping", "Learning", "Solving (hands-on)"], "c": ["Structure", "Out-front"], "e": "You help people live better in their own bodies."},
+{"p": "The Builder / Maker", "m": "Things", "v": ["Making", "Solving (hands-on)"], "c": ["Autonomy", "Steady", "Behind-the-scenes"], "e": "You're happiest when something exists at the end of the day that didn't exist that morning."},
+{"p": "The Connector", "m": "People", "v": ["Connecting", "Helping"], "c": ["Out-front", "Team"], "e": "You make things happen by making people click."},
+{"p": "The Cultivator", "m": "Things", "v": ["Making", "Bigger Purpose", "Learning"], "c": ["Autonomy", "Steady"], "e": "You grow things — and you think in seasons, not sprints."},
+{"p": "The Curator / Editor", "m": "Ideas", "v": ["Beauty", "Learning", "Solving (ideas)"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You have taste, and you make things better by deciding what stays."},
+{"p": "The Designer", "m": "Things", "v": ["Beauty", "Solving (hands-on)", "Making"], "c": ["Autonomy", "Steady"], "e": "You can't unsee how things could be more beautiful and more usable."},
+{"p": "The Developer of People", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Out-front", "Team"], "e": "You're most proud of the people you helped become more themselves."},
+{"p": "The Financial Steward", "m": "Ideas", "v": ["Helping", "Solving (ideas)", "Freedom"], "c": ["Structure", "Behind-the-scenes"], "e": "You bring calm and order to something most people find scary: money."},
+{"p": "The Helper / Healer", "m": "People", "v": ["Helping", "Connecting"], "c": ["Steady", "Out-front", "Team"], "e": "Your work feels right when someone leaves better than they arrived."},
+{"p": "The Host", "m": "People", "v": ["Helping", "Beauty", "Connecting"], "c": ["Out-front", "Team", "High-stakes"], "e": "You create spaces where people feel cared for — and that's the whole art."},
+{"p": "The Independent Builder", "m": "Ideas", "v": ["Freedom", "Making"], "c": ["Autonomy", "High-stakes", "Out-front"], "e": "You'd rather own the whole thing, mess and all, than rent a role in someone else's."},
+{"p": "The Knowledge-Seeker", "m": "Ideas", "v": ["Learning", "Solving (ideas)"], "c": ["Autonomy", "Steady", "Solo"], "e": "You'd happily go deeper than anyone needs you to — because the depth is the point."},
+{"p": "The Orchestrator", "m": "People", "v": ["Making", "Helping"], "c": ["Structure", "Behind-the-scenes", "Team"], "e": "You bring order to chaos and make complicated things actually happen."},
+{"p": "The Presenter", "m": "People", "v": ["Connecting", "Recognition"], "c": ["Out-front", "High-stakes"], "e": "You come alive with an audience, and you bring others along."},
+{"p": "The Steward / Protector", "m": "Things", "v": ["Helping", "Bigger Purpose", "Fairness"], "c": ["Structure", "High-stakes"], "e": "You feel responsible for keeping something precious safe."},
+{"p": "The Storyteller", "m": "Ideas", "v": ["Making", "Connecting", "Beauty"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You turn the tangled into something people feel and remember."},
+{"p": "The Strategist", "m": "Ideas", "v": ["Solving (ideas)", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You see the whole board, and the move three steps ahead."},
+{"p": "The Systems Caretaker", "m": "Things", "v": ["Solving (hands-on)", "Helping"], "c": ["Structure", "Behind-the-scenes"], "e": "You take deep satisfaction in things running smoothly — because you're the reason they do."},
+{"p": "The Teacher / Guide", "m": "People", "v": ["Helping", "Learning", "Bigger Purpose"], "c": ["Out-front", "Structure"], "e": "You light up when a concept clicks behind someone's eyes."},
+{"p": "The Translator / Bridge", "m": "People", "v": ["Connecting", "Solving (people)", "Helping"], "c": ["Team", "Out-front"], "e": "You stand between two worlds and make them understand each other."},
+{"p": "The Truth-Seeker", "m": "Ideas", "v": ["Fairness", "Learning", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You need to know what's really going on, and you won't look away."},
+{"p": "The Wayfinder / Coach", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Autonomy", "Out-front"], "e": "You help people find their own direction."}];
+
+/* axis tags — parsed from the Questions DB notes (Q6.1 / Q6.2) */
+const SPECIALIST=["The Knowledge-Seeker", "The Artisan", "The Analyst", "The Curator / Editor"];
+const GENERALIST=["The Connector", "The Translator / Bridge", "The Strategist", "The Independent Builder"];
+const INTIMATE=["The Helper / Healer", "The Wayfinder / Coach", "The Body Healer", "The Developer of People"];
+const SYSTEMIC=["The Advocate", "The Strategist", "The Storyteller", "The Truth-Seeker"];
+
 
 /* values — Q2 options incl. the July 2026 Solving split (verb-led) */
 const VALUES=[
@@ -267,14 +275,14 @@ Q.innerHTML=`
 <div class="lens"><div class="lens-tag">Lens 1 · Values</div><h2>What work is for</h2>
 <div class="lens-sub">The why beneath the work. A path that violates your top values feels hollow no matter what it pays.</div>
 <div class="q"><h3>A workday left you genuinely good. What made it good?</h3><div class="hint">Tap your top <b>three, in order</b> — 1 matters most. Order counts.</div>${chipGrid('ranked',VALUES,3,true)}</div>
-<div class="q"><h3>Which of these would feel like a real <i>loss</i> to give up?</h3><div class="hint">Up to three. Losing something tells the truth that wanting sometimes hides.</div>${chipGrid('loss',VALUES,3,false)}</div>
+<div class="q"><h3>Which of these would feel like a real loss to give up in your work?</h3><div class="hint">Up to three. Losing something tells the truth that wanting sometimes hides.</div>${chipGrid('loss',VALUES,3,false)}</div>
 <div class="q"><h3>Help a few people deeply — or help many people a little?</h3>${forced('f62',"A few, deeply. I want to see the change in a person I know.","Many, a little. I want the ripple to reach people I'll never meet.")}</div></div>
 
 <div class="lens"><div class="lens-tag">Lens 2 · Energy</div><h2>What lights you up, what drains you</h2>
 <div class="lens-sub">Measured by activity, never adjective. A path that drains you daily fails regardless of pay.</div>
 <div class="q"><h3>Which of these would you happily lose track of time doing?</h3><div class="hint">Pick any that ring true.</div>${chipGrid('energy',ENERGIZERS,9,false)}</div>
 <div class="q"><h3>Which of these drains you the fastest?</h3><div class="hint">Be honest — this is a down-weight, and it's powerful.</div>${chipGrid('drain',DRAINERS,9,false)}</div>
-<div class="q"><h3>Which feels more like <i>play</i> than work?</h3><div class="hint">Same list, different question. Pick what you'd do on a free Saturday.</div>${chipGrid('play',ENERGIZERS,9,false)}</div></div>
+<div class="q"><h3>Which of these feels more like play to you than work?</h3><div class="hint">Same list, different question. Pick what you'd do on a free Saturday.</div>${chipGrid('play',ENERGIZERS,9,false)}</div></div>
 
 <div class="lens"><div class="lens-tag">Lens 3 · Working mode</div><h2>People, ideas, or things</h2>
 <div class="q"><h3>At your best, are you more in your head, with people, or with your hands?</h3>
@@ -285,32 +293,32 @@ Q.innerHTML=`
 <button class="chip" onclick="row('mode',3)" data-i="3">Honestly, it depends<small>the other answers will decide</small></button></div></div>
 <div class="q"><h3>A new project lands on your desk. Which part do you reach for first?</h3>
 ${rows('reach',[["The idea","what could this become?"],["The people","who needs to be in the room?"],["The making","let me get my hands on it"],["The analysis","what does the data say?"],["The polish","let me make it right"]])}</div>
-<div class="q"><h3>Best in the world at one thing — or good at many and never bored?</h3>${forced('f61',"One thing, all the way down. Depth is the point.","Many things. Range is the point — and boredom is the enemy.")}</div>
-<div class="q"><h3>Quietly perfecting something on your own, or talking an idea through?</h3>
+<div class="q"><h3>Become the best in the world at one thing — or be good at many things and never bored?</h3>${forced('f61',"One thing, all the way down. Depth is the point.","Many things. Range is the point — and boredom is the enemy.")}</div>
+<div class="q"><h3>Quietly perfecting something on your own, or talking an idea through with someone?</h3>
 ${rows('q8',[["Quietly perfecting, solo",""],["Talking it through with someone",""],["Both, depending",""]])}</div></div>
 
 <div class="lens"><div class="lens-tag">Lens 4 · Conditions</div><h2>The room you thrive in</h2>
 <div class="lens-sub">The same job in the wrong conditions is the wrong job — often the real, unnamed reason a "good" career felt bad.</div>
-<div class="q"><h3>Steady and deep, or fast and high-stakes?</h3>${seg('q9',"Steady & deep","Fast & high-stakes")}</div>
+<div class="q"><h3>Which feels more alive to you — steady and deep, or fast and high-stakes?</h3>${seg('q9',"Steady & deep","Fast & high-stakes")}</div>
 <div class="q"><h3>Out front and visible, or behind the scenes making it work?</h3>${seg('q10',"Out front","Behind the scenes")}</div>
 <div class="q"><h3>Solo focus, or team energy?</h3>${seg('q11',"Solo focus","Team energy")}</div>
-<div class="q"><h3>Clear structure, or open space to figure it out yourself?</h3>${seg('q12',"Clear structure","Open space")}</div>
-<div class="q"><h3>The visible name on the work — or the quiet force behind it?</h3>${forced('f64',"The visible name. Credit matters to me, and that's allowed.","The quiet force. I'd rather the work speak while I keep moving.")}</div>
+<div class="q"><h3>Clear structure you can rely on, or open space to figure it out yourself?</h3>${seg('q12',"Clear structure","Open space")}</div>
+<div class="q"><h3>Be the visible name on the work — or the quiet force behind it?</h3>${forced('f64',"The visible name. Credit matters to me, and that's allowed.","The quiet force. I'd rather the work speak while I keep moving.")}</div>
 <div class="q"><h3>Your ideal week has more of…</h3>
 ${rows('q16',[["Deep focus blocks",""],["Varied, fast-paced days",""],["Lots of people time",""],["Hands-on project time",""]])}</div></div>
 
-<div class="lens"><div class="lens-tag">Lens 5 · Role of work</div><h2>Identity, or container</h2>
-<div class="lens-sub">Neither is better. But getting this wrong sends container people to all-consuming callings — and expression people to "just get a steady job."</div>
+<div class="lens"><div class="lens-tag">Lens 5 · Role of work</div><h2>Identity, or foundation</h2>
+<div class="lens-sub">Neither is better. But getting this wrong sends foundation people to all-consuming callings — and expression people to "just get a steady job."</div>
 <div class="q"><h3>Deeply meaningful work that asks a lot of you — or pleasant work that frees you for the rest of life?</h3>${forced('f63',"Meaningful and demanding. I want work worth being consumed by.","Pleasant and freeing. Work funds a life; the life is the point.")}</div>
 <div class="q"><h3>Work should mostly be…</h3>
-${rows('q13',[["An expression of who I am",""],["A stable container that funds a full life",""],["Somewhere in between",""]])}</div>
+${rows('q13',[["An expression of who I am",""],["A stable foundation that funds a full life",""],["Somewhere in between",""]])}</div>
 <div class="q"><h3>What do you want work to make room for in your life?</h3><div class="hint optional">Optional.</div>${openQ('q14',"family dinners, the garage, long trips…")}</div></div>
 
 <div class="lens"><div class="lens-tag">To close</div><h2>In your own words</h2>
 <div class="lens-sub">Not scored. These make the result yours instead of anyone's.</div>
-<div class="q"><h3>What are you good at that people come to you for?</h3>${openQ('q18',"…")}</div>
+<div class="q"><h3>What's something you're good at that people often come to you for?</h3>${openQ('q18',"…")}</div>
 <div class="q"><h3>If money and judgment didn't matter, how would you spend your time?</h3>${openQ('q19',"…")}</div>
-<div class="q"><h3>A time you felt most like yourself — what were you doing?</h3><div class="hint optional">A job, a project, a volunteer thing, a hobby. The richest signal on this page.</div>${openQ('q20',"…")}</div></div>
+<div class="q"><h3>Name a time — a job, project, volunteer thing, hobby — when you felt most like yourself. What were you doing?</h3><div class="hint optional">Optional. The richest signal on this page.</div>${openQ('q20',"…")}</div></div>
 `;
 
 /* ============ INTERACTIONS ============ */
@@ -328,10 +336,11 @@ function pick(id,side){S[id]=side;document.querySelectorAll(`#${id} .card`).forE
 function dial(id,i){S[id]=i;document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gate();}
 function row(id,i){S[id]=i;document.querySelectorAll(`#${id} .chip`).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));gate();}
 function gate(){
-  const done=[S.ranked.length===3,!!S.f61,!!S.f62,!!S.f63,!!S.f64,S.mode!==null,S.q8!==null,S.reach!==null,S.q13!==null,S.q16!==null].filter(Boolean).length;
-  document.getElementById('pbar').style.width=(done/10*100)+'%';
+  /* progress counts only what unlocks results (dials are pre-set, so not counted) */
+  const req=[S.ranked.length===3,!!S.f61,!!S.f62,!!S.f63,!!S.f64,S.mode!==null];
+  document.getElementById('pbar').style.width=(req.filter(Boolean).length/req.length*100)+'%';
   const ok=REQ();document.getElementById('go').disabled=!ok;
-  document.getElementById('goNote').textContent=ok?"Ready when you are.":"Answer the ranked values, the four either/ors, and the six dials to unlock.";
+  document.getElementById('goNote').textContent=ok?"Ready when you are.":"Answer the ranked values, the four either/ors, and head / people / hands to unlock. The four dials start in the middle.";
 }
 /* dials default to middle visually */
 ['q9','q10','q11','q12'].forEach(id=>dial(id,2));
@@ -356,7 +365,9 @@ function computeProfile(){
   [...S.energy,...S.play].forEach(i=>{const fx=ENERGIZERS[i][1];(fx.v||[]).forEach(v=>energyV.add(v));(fx.c||[]).forEach(c=>energyC.add(c));if(fx.mode)energyModes[fx.mode]=(energyModes[fx.mode]||0)+1;});
   const drainV=new Set();
   S.drain.forEach(i=>{const fx=DRAINERS[i][1];(fx.c||[]).forEach(c=>condDrain.add(c));(fx.v||[]).forEach(v=>drainV.add(v));});
-  return {W,primary,secondary,condPos,condDrain,energyV,energyC,energyModes,drainV};
+  /* Role of work (Lens 5): Q13 sets the lean; Q6.3 sets it if Q13 is blank. Shapes which doors lead, never the score. */
+  const role=S.q13===0?"expression":S.q13===1?"foundation":S.q13===2?null:(S.f63==='a'?"expression":S.f63==='b'?"foundation":null);
+  return {W,primary,secondary,condPos,condDrain,energyV,energyC,energyModes,drainV,role};
 }
 function scoreDoor(d,P){
   const rowsOut=[];let s=0;
@@ -364,6 +375,8 @@ function scoreDoor(d,P){
   else if(P.secondary&&d.m===P.secondary){s+=3;rowsOut.push(["mode: secondary "+d.m,3]);}
   d.v.forEach(v=>{if(P.W[v]){const pts=+(4*Math.min(P.W[v],6)/5).toFixed(1);s+=pts;rowsOut.push(["value: "+v,pts]);}});
   d.v.forEach(v=>{if(P.energyV.has(v)&&!P.W[v]){s+=1;rowsOut.push(["energizer echo: "+v,1]);}});
+  if(P.energyModes[d.m]&&d.m!==P.primary&&d.m!==P.secondary){s+=1;rowsOut.push(["energizer echo: "+d.m,1]);}
+  d.c.forEach(c=>{if(P.energyC.has(c)&&!P.condPos.has(c)){s+=1;rowsOut.push(["energizer echo: "+c,1]);}});
   d.v.forEach(v=>{if(P.drainV.has(v)){s-=2;rowsOut.push(["drainer: "+v,-2]);}});
   d.c.forEach(c=>{if(P.condPos.has(c)){s+=2;rowsOut.push(["condition: "+c,2]);}if(P.condDrain.has(c)){s-=3;rowsOut.push(["drains you: "+c,-3]);}});
   if(S.f61==='a'){if(SPECIALIST.includes(d.p)){s+=3;rowsOut.push(["depth choice",3]);}if(GENERALIST.includes(d.p)){s-=3;rowsOut.push(["depth choice",-3]);}}
@@ -384,7 +397,7 @@ function whyLines(d,P){
   if(S.f61==='b'&&GENERALIST.includes(d.p))out.push(`You chose range over depth. This door rewards range.`);
   if(S.f62==='a'&&INTIMATE.includes(d.p))out.push(`You'd rather help a few deeply. Here, you would.`);
   if(S.f62==='b'&&SYSTEMIC.includes(d.p))out.push(`You'd rather reach many. This door scales.`);
-  const eHit=[...S.energy,...S.play].map(i=>ENERGIZERS[i]).find(e=>(e[1].v||[]).some(v=>d.v.includes(v)));
+  const eHit=[...S.energy,...S.play].map(i=>ENERGIZERS[i]).find(e=>(e[1].v||[]).some(v=>d.v.includes(v))||e[1].mode===d.m||(e[1].c||[]).some(c=>d.c.includes(c)));
   if(eHit)out.push(`You lose track of time ${eHit[0].toLowerCase()} — that's the daily texture here.`);
   return out.slice(0,4);
 }
@@ -400,7 +413,7 @@ function frictionLine(d,P){
 /* ============ RESULTS ============ */
 function showResults(){
   const P=computeProfile();
-  const scored=DOORS.map(d=>({d,...scoreDoor(d,P)})).sort((a,b)=>b.s-a.s);
+  const scored=DOORS.map(d=>({d,...scoreDoor(d,P)})).sort((a,b)=>b.s-a.s||roleLead(b.d,P)-roleLead(a.d,P));
   const top=scored[0].s;
   const used=new Set();
   const strong=scored.filter(x=>x.s>=top-2.5).slice(0,2);strong.forEach(x=>used.add(x.d.p));
@@ -414,6 +427,7 @@ function showResults(){
     const sec=document.createElement('div');sec.className='band';
     sec.innerHTML=`<div class="band-label">${label}</div><div class="doors">`+list.map(x=>doorHTML(x,P)).join('')+`</div>`;
     B.appendChild(sec);});
+  document.getElementById('roleNote').textContent=P.role==="expression"?ROLENOTE.expression:P.role==="foundation"?ROLENOTE.foundation:'';
   const q1=(S.open.q1||'').trim();
   document.getElementById('q1echo').textContent=q1?`You said: “${q1}”`:'';
   const q20=(S.open.q20||'').trim();
@@ -425,6 +439,11 @@ function showResults(){
   document.getElementById('results').style.display='block';
   window.scrollTo({top:0});
 }
+/* Role lean as a tiebreak: steadier doors (Structure/Steady in Notion Conditions) lead for foundation-leaners; the rest lead for expression-leaners */
+const STEADY_DOORS=DOORS.filter(d=>d.c.includes("Structure")||d.c.includes("Steady")).map(d=>d.p);
+function roleLead(d,P){if(!P.role)return 0;const steady=STEADY_DOORS.includes(d.p);return (P.role==="foundation")===steady?1:0;}
+const ROLENOTE={expression:"You said work should be an expression of who you are, so when two doors score the same, the one you could pour yourself into comes first.",
+foundation:"You said work should be a stable foundation for a full life, so when two doors score the same, the steadier, more boundaried one comes first."};
 function doorHTML(x,P){
   const d=x.d;
   return `<div class="doorwrap" onclick="this.classList.toggle('open')">
