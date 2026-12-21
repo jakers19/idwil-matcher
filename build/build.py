@@ -67,6 +67,50 @@ def axis_lists(note, door_names):
     return out
 
 
+SECTIONS = {
+    "day": "A day in it",
+    "watch": "One honest watch-out",
+    "exp": "Experiments to test it",
+    "give": "What it asks you to give up",
+    "not": "Who this isn't for",
+}
+
+
+def clean_inline(text, where):
+    """Keep Notion italics, escape everything else, so page text is safe inside innerHTML."""
+    t = text.strip()
+    t = t.replace("&", "&amp;").replace("<i>", "\x00").replace("</i>", "\x01")
+    t = t.replace("<", "&lt;").replace(">", "&gt;")
+    t = t.replace("\x00", "<i>").replace("\x01", "</i>")
+    if "`" in t or "${" in t:
+        fail(f"page text would break the template in {where}: {text!r}")
+    return t
+
+
+def page_prose(url, name):
+    """Read the saved body of one Path Profiles page and pull out its prose sections."""
+    page_id = url.rstrip("/").split("/")[-1].split("?")[0].replace("-", "")
+    f = BUILD / "notion" / "path-pages" / f"{page_id}.md"
+    if not f.exists():
+        fail(f"no saved page body for {name} ({f.name})")
+    body = f.read_text(encoding="utf-8")
+    parts = re.split(r"^<b>(.+?)</b>\s*$", body, flags=re.M)
+    found = {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+    out = {}
+    for key, heading in SECTIONS.items():
+        text = found.get(heading)
+        if not text:
+            fail(f"{name} page has no '{heading}' section")
+        if key == "exp":
+            items = [re.sub(r"^- \[[ x]\]\s*", "", ln).strip() for ln in text.splitlines() if ln.startswith("- ")]
+            if not items:
+                fail(f"{name} page lists no experiments")
+            out[key] = [clean_inline(x, name) for x in items]
+        else:
+            out[key] = clean_inline(" ".join(text.split()), name)
+    return out
+
+
 def main():
     paths = load("path-profiles.json")
     questions = load("questions.json")
@@ -79,6 +123,7 @@ def main():
             "v": json.loads(r["Value Signature"]),
             "c": json.loads(r["Conditions"]),
             "e": r["Essence"],
+            **page_prose(r["url"], r["Path"]),
         })
     for d in doors:
         if not (d["m"] and d["v"] and d["e"]):

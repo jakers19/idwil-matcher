@@ -99,20 +99,42 @@ textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
 .door.m-Things{border-color:var(--things);color:var(--things);background:var(--things-tint)}
 .door-name{color:var(--ink)}
 
-.inside{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15.5px}
+.doorwrap.open{width:100%}
+.doorwrap.open .door{max-width:186px;margin:0 auto}
+.door:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.inside{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:15.5px;text-align:left}
 .doorwrap.open .inside{display:block}
-.inside .essence{font-style:italic;color:var(--teal-deep);margin-bottom:10px}
-.inside ul{list-style:none}
-.inside li{padding-left:16px;position:relative;margin-bottom:7px;color:var(--ink)}
-.inside li::before{content:"—";position:absolute;left:0;color:var(--teal)}
-.inside .friction{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:14.5px}
+.inside .essence{font-family:var(--f-serif);font-size:19px;font-style:italic;color:var(--teal-deep);margin-bottom:14px}
+.inside .sec{margin-top:12px}
+.inside .sec-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.inside .personal{margin-top:6px;color:var(--ink-soft);font-size:14.5px}
+.inside .neighbor{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:14.5px}
+.inside .try{margin-top:14px;background:#EDF3F1;border-radius:10px;padding:10px 14px;color:var(--teal-deep)}
+
+/* insight cards */
+.frame{max-width:48ch;margin:18px auto 0;color:var(--ink);font-size:17px}
+.insights{margin-top:46px}
+.insight{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.insight .kicker{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.insight h3{font-family:var(--f-serif);font-weight:400;font-size:21px;margin-bottom:6px}
+.insight p{font-size:16px}
+.insight p+p{margin-top:6px;color:var(--ink-soft)}
+.notyou{margin-top:48px;border:1px dashed var(--line);border-radius:12px;padding:16px 20px;font-size:15.5px}
+.notyou .door-name{font-size:20px;margin:4px 0 6px}
+.nextstep{margin-top:48px;background:var(--teal);color:#fff;border-radius:14px;padding:22px 24px}
+.nextstep .kicker{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.nextstep .big{font-family:var(--f-serif);font-size:22px;line-height:1.3}
+.nextstep .small{margin-top:10px;font-size:15px;opacity:.9}
+.nextstep .echo{font-style:italic;margin-bottom:12px;font-size:15.5px;opacity:.9}
+details.score .legit{padding:0 18px 10px;font-size:14.5px;color:var(--ink-soft)}
 
 /* scoring table */
 details.score{margin-top:54px;border:1px solid var(--line);border-radius:12px;background:#fff}
 details.score summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--teal-deep)}
 details.score .tbl{padding:0 18px 18px;overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:12.5px}
-th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+td.door-col{white-space:nowrap}
 th{color:var(--ink-soft);font-weight:500}
 td.n{text-align:right}
 
@@ -154,14 +176,17 @@ body.test .testonly{display:inline-block}
   <div class="res-head">
     <div class="brand mono" style="font-size:13px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase">IDWIL</div>
     <h1>Your doors</h1>
+    <p class="frame">This isn't a verdict or a job title. It's what your answers add up to, and a few doors worth walking up to.</p>
     <div class="res-quote" id="q1echo"></div>
-    <div class="res-quote" id="roleNote" style="font-style:normal;font-size:15px"></div>
   </div>
+  <div class="insights" id="insights"></div>
   <div id="bands"></div>
-  <div class="res-quote" id="q20echo" style="margin-top:44px"></div>
-  <details class="score"><summary>How this was scored — nothing hidden</summary><div class="tbl" id="scoretbl"></div></details>
+  <div class="res-quote" id="roleNote" style="font-style:normal;font-size:15px;margin-top:22px"></div>
+  <div class="notyou" id="notyou"></div>
+  <div class="nextstep" id="nextstep"></div>
+  <details class="score"><summary>How this was scored — nothing hidden</summary><div class="legit">Every point below comes from something you told us. Nothing else goes in.</div><div class="tbl" id="scoretbl"></div></details>
   <footer>
-    Doors are hypotheses to test, not verdicts. · Your answers never left this page.
+    Doors are hypotheses to test, not verdicts. Pick the one that rhymes with your best day and try one small thing behind it. · Your answers never left this page.
     <div class="tools">
       <button onclick="startOver()">Start over</button>
       <button class="testonly" onclick="randomFill()">Test: random profile</button>
@@ -175,31 +200,31 @@ if(new URLSearchParams(location.search).has("test"))document.body.classList.add(
 
 /* ============ DOORS — from Notion Path Profiles, snapshot 2026-12-21 ============ */
 const DOORS=[
-{"p": "The Advocate", "m": "People", "v": ["Fairness", "Bigger Purpose", "Helping"], "c": ["Out-front", "High-stakes"], "e": "You can't let an injustice sit; you organize until it moves."},
-{"p": "The Analyst", "m": "Ideas", "v": ["Solving (ideas)", "Learning"], "c": ["Structure", "Behind-the-scenes", "Solo"], "e": "You trust what the evidence says — and you love finding out what it says."},
-{"p": "The Artisan", "m": "Things", "v": ["Making", "Beauty", "Learning"], "c": ["Autonomy", "Steady", "Solo"], "e": "You care about the craft long past the point most people stop noticing."},
-{"p": "The Body Healer", "m": "People", "v": ["Helping", "Learning", "Solving (hands-on)"], "c": ["Structure", "Out-front"], "e": "You help people live better in their own bodies."},
-{"p": "The Builder / Maker", "m": "Things", "v": ["Making", "Solving (hands-on)"], "c": ["Autonomy", "Steady", "Behind-the-scenes"], "e": "You're happiest when something exists at the end of the day that didn't exist that morning."},
-{"p": "The Connector", "m": "People", "v": ["Connecting", "Helping"], "c": ["Out-front", "Team"], "e": "You make things happen by making people click."},
-{"p": "The Cultivator", "m": "Things", "v": ["Making", "Bigger Purpose", "Learning"], "c": ["Autonomy", "Steady"], "e": "You grow things — and you think in seasons, not sprints."},
-{"p": "The Curator / Editor", "m": "Ideas", "v": ["Beauty", "Learning", "Solving (ideas)"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You have taste, and you make things better by deciding what stays."},
-{"p": "The Designer", "m": "Things", "v": ["Beauty", "Solving (hands-on)", "Making"], "c": ["Autonomy", "Steady"], "e": "You can't unsee how things could be more beautiful and more usable."},
-{"p": "The Developer of People", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Out-front", "Team"], "e": "You're most proud of the people you helped become more themselves."},
-{"p": "The Financial Steward", "m": "Ideas", "v": ["Helping", "Solving (ideas)", "Freedom"], "c": ["Structure", "Behind-the-scenes"], "e": "You bring calm and order to something most people find scary: money."},
-{"p": "The Helper / Healer", "m": "People", "v": ["Helping", "Connecting"], "c": ["Steady", "Out-front", "Team"], "e": "Your work feels right when someone leaves better than they arrived."},
-{"p": "The Host", "m": "People", "v": ["Helping", "Beauty", "Connecting"], "c": ["Out-front", "Team", "High-stakes"], "e": "You create spaces where people feel cared for — and that's the whole art."},
-{"p": "The Independent Builder", "m": "Ideas", "v": ["Freedom", "Making"], "c": ["Autonomy", "High-stakes", "Out-front"], "e": "You'd rather own the whole thing, mess and all, than rent a role in someone else's."},
-{"p": "The Knowledge-Seeker", "m": "Ideas", "v": ["Learning", "Solving (ideas)"], "c": ["Autonomy", "Steady", "Solo"], "e": "You'd happily go deeper than anyone needs you to — because the depth is the point."},
-{"p": "The Orchestrator", "m": "People", "v": ["Making", "Helping"], "c": ["Structure", "Behind-the-scenes", "Team"], "e": "You bring order to chaos and make complicated things actually happen."},
-{"p": "The Presenter", "m": "People", "v": ["Connecting", "Recognition"], "c": ["Out-front", "High-stakes"], "e": "You come alive with an audience, and you bring others along."},
-{"p": "The Steward / Protector", "m": "Things", "v": ["Helping", "Bigger Purpose", "Fairness"], "c": ["Structure", "High-stakes"], "e": "You feel responsible for keeping something precious safe."},
-{"p": "The Storyteller", "m": "Ideas", "v": ["Making", "Connecting", "Beauty"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You turn the tangled into something people feel and remember."},
-{"p": "The Strategist", "m": "Ideas", "v": ["Solving (ideas)", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You see the whole board, and the move three steps ahead."},
-{"p": "The Systems Caretaker", "m": "Things", "v": ["Solving (hands-on)", "Helping"], "c": ["Structure", "Behind-the-scenes"], "e": "You take deep satisfaction in things running smoothly — because you're the reason they do."},
-{"p": "The Teacher / Guide", "m": "People", "v": ["Helping", "Learning", "Bigger Purpose"], "c": ["Out-front", "Structure"], "e": "You light up when a concept clicks behind someone's eyes."},
-{"p": "The Translator / Bridge", "m": "People", "v": ["Connecting", "Solving (people)", "Helping"], "c": ["Team", "Out-front"], "e": "You stand between two worlds and make them understand each other."},
-{"p": "The Truth-Seeker", "m": "Ideas", "v": ["Fairness", "Learning", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You need to know what's really going on, and you won't look away."},
-{"p": "The Wayfinder / Coach", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Autonomy", "Out-front"], "e": "You help people find their own direction."}];
+{"p": "The Advocate", "m": "People", "v": ["Fairness", "Bigger Purpose", "Helping"], "c": ["Out-front", "High-stakes"], "e": "You can't let an injustice sit; you organize until it moves.", "day": "Organizing, persuading, mobilizing, and pushing against slow-moving systems until they give.", "watch": "Cause work can consume you and burn you out. Pace yourself for a long game, not a sprint.", "exp": ["Get involved in one cause locally and do the unglamorous work", "Ask a veteran organizer how they've lasted"], "give": "Pace and closure. Wins are slow, partial, and reversible, and the work is often adversarial and draining.", "not": "People who need steady, visible progress and a sense of completion — or who instinctively avoid conflict."},
+{"p": "The Analyst", "m": "Ideas", "v": ["Solving (ideas)", "Learning"], "c": ["Structure", "Behind-the-scenes", "Solo"], "e": "You trust what the evidence says — and you love finding out what it says.", "day": "Digging into information, finding patterns, answering hard questions with rigor, turning mess into clarity.", "watch": "Analysis can become a place to hide. Insight only matters if it drives a decision — stay close to action.", "exp": ["Analyze a real question you're curious about, end to end", "Present one finding to someone who will actually act on it"], "give": "Proximity to the action. You find the answer; someone else decides what to do with it — and much of the work is solitary and abstract.", "not": "People who need to see human impact up close, or who get their energy from being in the room where decisions are made."},
+{"p": "The Artisan", "m": "Things", "v": ["Making", "Beauty", "Learning"], "c": ["Autonomy", "Steady", "Solo"], "e": "You care about the craft long past the point most people stop noticing.", "day": "Hands-on creation and refinement, holding a high standard, working a material until it's excellent.", "watch": "Mastery doesn't automatically pay. Pair the craft with a clear path to a market, or it stays a beloved hobby.", "exp": ["Make something to a high standard and get honest, expert feedback", "Apprentice with or shadow a maker you admire"], "give": "Money and scale. Mastery rarely pays well, and you're choosing the love of the craft over growth and reach.", "not": "People who want their work to scale, or who measure success by income and audience size."},
+{"p": "The Body Healer", "m": "People", "v": ["Helping", "Learning", "Solving (hands-on)"], "c": ["Structure", "Out-front"], "e": "You help people live better in their own bodies.", "day": "Clinical or wellness care, movement, hands-on health — close, physical, attentive work with real people.", "watch": "Many of these paths carry heavy training and credentialing. Verify the real route before committing years to it.", "exp": ["Shadow a clinician, therapist, or trainer for a day", "Try a short course in a modality that draws you"], "give": "Years of training and credentialing before you begin, and daily exposure to suffering and physical demands.", "not": "People who want a fast or low-barrier entry, or who are squeamish about bodies, illness, and physical hardship."},
+{"p": "The Builder / Maker", "m": "Things", "v": ["Making", "Solving (hands-on)"], "c": ["Autonomy", "Steady", "Behind-the-scenes"], "e": "You're happiest when something exists at the end of the day that didn't exist that morning.", "day": "Heads-down stretches of creating, testing, and fixing, with visible progress you can hold up at the end. Problems are puzzles, not politics.", "watch": "Makers can undervalue the relational and political work that actually gets things shipped and noticed. The best builders learn to make their work legible to others.", "exp": ["Build one small thing end-to-end this month — start to finished, however rough", "Shadow or interview a maker in a field you're curious about"], "give": "Influence over <i>what</i> gets built and why. You're often executing a direction someone else set — and because the work speaks for itself, you can go uncredited while it does.", "not": "People who need a seat at the strategy table, or who feel invisible when their contribution is the product rather than their presence in the room."},
+{"p": "The Connector", "m": "People", "v": ["Connecting", "Helping"], "c": ["Out-front", "Team"], "e": "You make things happen by making people click.", "day": "Building relationships, making introductions, brokering partnerships, pulling people together around something.", "watch": "Relational work is chronically under-titled and undervalued. You'll need to make the impact of your connecting legible, or it gets taken for granted.", "exp": ["Organize one gathering and notice how it energizes you", "Map your network and make three useful introductions this week"], "give": "Deep mastery and a tidy title. Your value is relational and diffuse — real, but hard to put on a résumé or point to.", "not": "People who want to be known for a specific craft, or who need their individual contribution to be concrete and clearly credited."},
+{"p": "The Cultivator", "m": "Things", "v": ["Making", "Bigger Purpose", "Learning"], "c": ["Autonomy", "Steady"], "e": "You grow things — and you think in seasons, not sprints.", "day": "Tending and cultivating — food, land, sustainability, growing systems that pay off over time.", "watch": "Long cycles and thin economics can be brutal. Understand the business model before you romanticize the lifestyle.", "exp": ["Grow or tend one thing through a full cycle", "Visit someone working in food, land, or sustainability"], "give": "Speed, predictability, and often money. You work on nature's timeline, exposed to forces well outside your control.", "not": "People who need fast feedback and financial predictability, or who want real control over the outcome."},
+{"p": "The Curator / Editor", "m": "Ideas", "v": ["Beauty", "Learning", "Solving (ideas)"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You have taste, and you make things better by deciding what stays.", "day": "Editing, selecting, curating, and holding the quality bar so the final thing is excellent.", "watch": "Critique is only valued when it ships better work. Stay generative, not just evaluative.", "exp": ["Curate or edit one real thing for someone and see if it lands better", "Take a rough piece of work and sharpen it to its best version"], "give": "Being the maker. You sharpen and select other people's work rather than create your own, and your role is often to be the \"no.\"", "not": "People who need to be the author of the thing, or who'd rather generate something new than refine what exists."},
+{"p": "The Designer", "m": "Things", "v": ["Beauty", "Solving (hands-on)", "Making"], "c": ["Autonomy", "Steady"], "e": "You can't unsee how things could be more beautiful and more usable.", "day": "Visual and experience craft — iterating, refining, exercising taste in service of how something works and feels.", "watch": "Taste is only valued when it's tied to outcomes. Connect your design choices to results, or they read as preference.", "exp": ["Redesign one thing you use every day and document the before/after", "Do one small real project for someone and get honest reactions"], "give": "The perfect version you can see in your head. Budget, stakeholders, and \"good enough\" will overrule your taste more often than not.", "not": "Perfectionists who can't ship a compromise, or people who need full creative control to feel ownership."},
+{"p": "The Developer of People", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Out-front", "Team"], "e": "You're most proud of the people you helped become more themselves.", "day": "Hiring, developing, coaching, and shaping the culture people work inside of.", "watch": "People work is emotionally heavy and slow to show results. The wins are real but rarely immediate.", "exp": ["Formally mentor someone over a few months", "Talk to a people-ops or talent leader about the hard parts"], "give": "Control and quick wins. You succeed <i>through</i> other people — slowly — and you carry their problems as part of the job.", "not": "People who'd rather do the work themselves than grow the person doing it, or who need fast, individually-attributable results."},
+{"p": "The Financial Steward", "m": "Ideas", "v": ["Helping", "Solving (ideas)", "Freedom"], "c": ["Structure", "Behind-the-scenes"], "e": "You bring calm and order to something most people find scary: money.", "day": "Planning, advising, accounting, and building financial security for people or organizations.", "watch": "This space carries heavy regulation and credentialing, and trust is everything. Both take real time to build.", "exp": ["Help one person organize their finances and see if it satisfies you", "Talk to a planner or accountant about the actual path in"], "give": "Variety and creative latitude. Much of the work is rules, rigor, and routine, and the trust that makes it meaningful is slow to earn.", "not": "People who need novelty and creative freedom, or who find detail, compliance, and repetition deadening."},
+{"p": "The Helper / Healer", "m": "People", "v": ["Helping", "Connecting"], "c": ["Steady", "Out-front", "Team"], "e": "Your work feels right when someone leaves better than they arrived.", "day": "One-on-one or small-group care — presence, listening, follow-through. The reward is the change you see in someone else.", "watch": "Burnout and boundary erosion are the central risk. Helping can quietly eat you if you don't build in recovery and limits.", "exp": ["Volunteer in a care setting for a few weeks and notice your energy", "Talk to someone five years into a helping role about how they sustain it"], "give": "Emotional insulation. You carry other people's pain home with you, and the pay rarely matches the difficulty of the work.", "not": "People who need work to stay at work, or who'll quietly resent being underpaid for emotionally heavy labor."},
+{"p": "The Host", "m": "People", "v": ["Helping", "Beauty", "Connecting"], "c": ["Out-front", "Team", "High-stakes"], "e": "You create spaces where people feel cared for — and that's the whole art.", "day": "Creating experiences — hospitality, service, events, spaces designed around how people feel in them.", "watch": "Service work is physically demanding and often margin-thin. Know the economics before you fall for the romance of it.", "exp": ["Host one memorable event end to end", "Work or shadow a shift in a hospitality setting"], "give": "Your own rest and predictable hours. You give care on other people's schedules, and the economics are thin and physically demanding.", "not": "People who need regular hours and bodily ease, or who want margin and scale more than the act of hosting."},
+{"p": "The Independent Builder", "m": "Ideas", "v": ["Freedom", "Making"], "c": ["Autonomy", "High-stakes", "Out-front"], "e": "You'd rather own the whole thing, mess and all, than rent a role in someone else's.", "day": "Wearing every hat, building from zero, making bets, living with the consequences of your own decisions.", "watch": "It's easy to romanticize. The freedom comes bundled with relentless, unglamorous responsibility — go in clear-eyed.", "exp": ["Run one tiny venture or side project all the way to its first dollar", "Ask a founder about the parts no one posts about"], "give": "Security, stability, and the ability to clock out. Income is uncertain, and the work follows you everywhere.", "not": "People who need a reliable paycheck and real boundaries — or who don't actually enjoy selling and self-promotion."},
+{"p": "The Knowledge-Seeker", "m": "Ideas", "v": ["Learning", "Solving (ideas)"], "c": ["Autonomy", "Steady", "Solo"], "e": "You'd happily go deeper than anyone needs you to — because the depth is the point.", "day": "Research, study, experimentation, slowly building real expertise others come to rely on.", "watch": "Depth can isolate you from application and impact. Keep one thread connecting your findings to the world.", "exp": ["Go deep on one question and write up what you actually found", "Interview a researcher about the day-to-day reality of the life"], "give": "Social connection, money, and immediate relevance. Depth is lonely and slow to pay off — if it pays off at all.", "not": "People who need to feel useful <i>right now</i>, or who are recharged by other people rather than by ideas."},
+{"p": "The Orchestrator", "m": "People", "v": ["Making", "Helping"], "c": ["Structure", "Behind-the-scenes", "Team"], "e": "You bring order to chaos and make complicated things actually happen.", "day": "Coordinating, sequencing, unblocking, tracking the many moving parts so other people can do their work.", "watch": "This work is invisible when it goes well and blamed when it doesn't. Build in ways to make the wins visible.", "exp": ["Run point on one genuinely complex project", "Map a broken process and fix it end to end"], "give": "The spotlight. You absorb stress so others don't, and you make the win possible without usually being named as its author.", "not": "People who need to be the visible hero of the outcome, or who don't want to manage other people's chaos for a living."},
+{"p": "The Presenter", "m": "People", "v": ["Connecting", "Recognition"], "c": ["Out-front", "High-stakes"], "e": "You come alive with an audience, and you bring others along.", "day": "Speaking, performing, relationship-based selling, hosting — carrying energy into a room and moving people.", "watch": "The spotlight can outrun the substance. Make sure you always have something real to say underneath the delivery.", "exp": ["Give one talk or run one room, then record and rewatch it", "Notice whether the attention fuels you or empties you afterward"], "give": "Privacy and the comfort of letting substance speak for itself. You're always somewhat \"on,\" and you're judged on delivery.", "not": "People who are drained by attention, or who resent that polish and presence can matter as much as depth."},
+{"p": "The Steward / Protector", "m": "Things", "v": ["Helping", "Bigger Purpose", "Fairness"], "c": ["Structure", "High-stakes"], "e": "You feel responsible for keeping something precious safe.", "day": "Vigilance and responsibility — safeguarding, responding, conserving, holding the line.", "watch": "It's easy to over-shoulder duty here. Protect yourself and your own life, not only what you're guarding.", "exp": ["Volunteer in a safety, conservation, or emergency context", "Talk to someone in the field about how they carry the weight"], "give": "A low-stakes life rhythm and emotional ease. The weight of responsibility doesn't clock out, and the consequences are real.", "not": "People who need calm and detachment from their work, or who don't want their identity bound up in duty."},
+{"p": "The Storyteller", "m": "Ideas", "v": ["Making", "Connecting", "Beauty"], "c": ["Autonomy", "Behind-the-scenes"], "e": "You turn the tangled into something people feel and remember.", "day": "Writing, framing, shaping message and content, finding the human angle in dry material.", "watch": "Storytelling always attaches to a cause or product. Decide what you want to tell stories <i>for</i>, or you'll feel like a gun for hire.", "exp": ["Publish one piece publicly and sit with the discomfort and the response", "Take something confusing and rewrite it until it's clear"], "give": "Ownership of the substance. You're telling someone else's story or selling someone else's product, and your work is endlessly subject to opinion and revision.", "not": "People who need to own the thing itself, not just its telling — or who can't stand having their work rewritten by committee."},
+{"p": "The Strategist", "m": "Ideas", "v": ["Solving (ideas)", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You see the whole board, and the move three steps ahead.", "day": "Framing the real problem, planning, prioritizing, advising, deciding what <i>not</i> to do.", "watch": "Strategy without execution is just opinions. Pair yourself with people who build, or learn to carry ideas into the world yourself.", "exp": ["Write a one-page strategy for a real problem you see", "Pressure-test it with someone actually in the arena"], "give": "The satisfaction of making something concrete. Your output is direction and judgment, scored on results you can shape but never fully control.", "not": "People who need to point at a finished thing they built, or who can't sit with being accountable for outcomes they only influence."},
+{"p": "The Systems Caretaker", "m": "Things", "v": ["Solving (hands-on)", "Helping"], "c": ["Structure", "Behind-the-scenes"], "e": "You take deep satisfaction in things running smoothly — because you're the reason they do.", "day": "Maintaining, monitoring, hardening, and fixing systems before — and when — they fail.", "watch": "This work is thankless until something breaks. Build recognition and boundaries in deliberately.", "exp": ["Own the reliability of one system, even a small one", "Talk to an operations or reliability person about the real rhythm of the job"], "give": "Recognition and novelty. You're invisible until something breaks, and the work can be repetitive and reactive.", "not": "People who need to be seen and praised for their work, or who crave a steady stream of new challenges."},
+{"p": "The Teacher / Guide", "m": "People", "v": ["Helping", "Learning", "Bigger Purpose"], "c": ["Out-front", "Structure"], "e": "You light up when a concept clicks behind someone's eyes.", "day": "Explaining, designing how something is learned, and watching growth happen over time. The payoff is the moment of click.", "watch": "Institutional teaching is not the same as the act of teaching — paperwork, politics, and systems can crowd out the craft. Look closely at the daily reality, not just the ideal.", "exp": ["Teach one workshop or session on something you already know", "Tutor or mentor one person for a month and track your energy"], "give": "Speed and pay. Growth in other people is slow and hard to measure, and you'll rarely control the system you're teaching inside.", "not": "People who need fast, visible wins, or who chafe against institutional rules and bureaucracy."},
+{"p": "The Translator / Bridge", "m": "People", "v": ["Connecting", "Solving (people)", "Helping"], "c": ["Team", "Out-front"], "e": "You stand between two worlds and make them understand each other.", "day": "Bridging, translating, aligning, and interpreting so two sides can actually work together.", "watch": "Bridge roles can lack a clear home and obvious title. Own and name your value explicitly, or it gets overlooked.", "exp": ["Translate one complex thing for a non-expert audience", "Sit between two teams on a real project and broker the gap"], "give": "Being the deepest expert in any one world, and a clean sense of belonging. You live between camps, sometimes claimed by neither.", "not": "People who want to be the foremost specialist in the room, or who need a single, clearly-defined lane."},
+{"p": "The Truth-Seeker", "m": "Ideas", "v": ["Fairness", "Learning", "Bigger Purpose"], "c": ["Autonomy", "High-stakes"], "e": "You need to know what's really going on, and you won't look away.", "day": "Investigating, verifying, auditing, reporting — chasing what's true even when it's inconvenient.", "watch": "Truth work can be adversarial and draining. Protect your resilience and your relationships.", "exp": ["Investigate one question thoroughly and publish what you find", "Talk to a journalist or auditor about the toll and the reward"], "give": "Comfort, popularity, and sometimes safety. The work is adversarial and slow, and it makes you the bearer of news people don't want.", "not": "People who need to be liked and to keep the peace, or who want friendly, uncomplicated wins."},
+{"p": "The Wayfinder / Coach", "m": "People", "v": ["Helping", "Connecting", "Bigger Purpose"], "c": ["Autonomy", "Out-front"], "e": "You help people find their own direction.", "day": "Deep conversations, good questions, and helping people see themselves more clearly.", "watch": "Coaching is a real craft and a hard business at once. Train properly and find a specific niche rather than helping \"everyone.\"", "exp": ["Coach three people pro bono and ask for blunt feedback", "Read deeply in the field or pursue one credential"], "give": "A salary and a clear ladder. It's usually a hard, self-built business, and you give your best work without always seeing how the story ends.", "not": "People who need structure and a guaranteed paycheck, or who want results they can measure and claim."}];
 
 /* axis tags — parsed from the Questions DB notes (Q6.1 / Q6.2) */
 const SPECIALIST=["The Knowledge-Seeker", "The Artisan", "The Analyst", "The Curator / Editor"];
@@ -369,46 +394,159 @@ function computeProfile(){
   const role=S.q13===0?"expression":S.q13===1?"foundation":S.q13===2?null:(S.f63==='a'?"expression":S.f63==='b'?"foundation":null);
   return {W,primary,secondary,condPos,condDrain,energyV,energyC,energyModes,drainV,role};
 }
+/* Every scoring row carries a plain-words reason. The same reason feeds the scoring table
+   and the "why this and not that door" line, so nothing is explained two different ways. */
+const MODEWORD={People:"with people",Ideas:"in your head",Things:"with your hands"};
+const REACHWORD=["the idea","the people","the making","the analysis","the polish"];
+const VLABEL=t=>(VALUES.find(v=>v[2]===t)||[t])[0];
 function scoreDoor(d,P){
   const rowsOut=[];let s=0;
-  if(P.primary&&d.m===P.primary){s+=6;rowsOut.push(["mode: primary "+d.m,6]);}
-  else if(P.secondary&&d.m===P.secondary){s+=3;rowsOut.push(["mode: secondary "+d.m,3]);}
-  d.v.forEach(v=>{if(P.W[v]){const pts=+(4*Math.min(P.W[v],6)/5).toFixed(1);s+=pts;rowsOut.push(["value: "+v,pts]);}});
-  d.v.forEach(v=>{if(P.energyV.has(v)&&!P.W[v]){s+=1;rowsOut.push(["energizer echo: "+v,1]);}});
-  if(P.energyModes[d.m]&&d.m!==P.primary&&d.m!==P.secondary){s+=1;rowsOut.push(["energizer echo: "+d.m,1]);}
-  d.c.forEach(c=>{if(P.energyC.has(c)&&!P.condPos.has(c)){s+=1;rowsOut.push(["energizer echo: "+c,1]);}});
-  d.v.forEach(v=>{if(P.drainV.has(v)){s-=2;rowsOut.push(["drainer: "+v,-2]);}});
-  d.c.forEach(c=>{if(P.condPos.has(c)){s+=2;rowsOut.push(["condition: "+c,2]);}if(P.condDrain.has(c)){s-=3;rowsOut.push(["drains you: "+c,-3]);}});
-  if(S.f61==='a'){if(SPECIALIST.includes(d.p)){s+=3;rowsOut.push(["depth choice",3]);}if(GENERALIST.includes(d.p)){s-=3;rowsOut.push(["depth choice",-3]);}}
-  if(S.f61==='b'){if(GENERALIST.includes(d.p)){s+=3;rowsOut.push(["breadth choice",3]);}if(SPECIALIST.includes(d.p)){s-=3;rowsOut.push(["breadth choice",-3]);}}
-  if(S.f62==='a'){if(INTIMATE.includes(d.p)){s+=3;rowsOut.push(["few-deeply choice",3]);}if(SYSTEMIC.includes(d.p)){s-=3;rowsOut.push(["few-deeply choice",-3]);}}
-  if(S.f62==='b'){if(SYSTEMIC.includes(d.p)){s+=3;rowsOut.push(["at-scale choice",3]);}if(INTIMATE.includes(d.p)){s-=3;rowsOut.push(["at-scale choice",-3]);}}
+  const add=(key,why,pts)=>{s+=pts;rowsOut.push([why,pts,key]);};
+  if(P.primary&&d.m===P.primary)add("mode","you said you're at your best "+MODEWORD[d.m],6);
+  else if(P.secondary&&d.m===P.secondary)add("mode","you reach for "+REACHWORD[S.reach]+" first on a new project",3);
+  d.v.forEach(v=>{if(P.W[v])add("v:"+v,`“${VLABEL(v)}” is high on your list of what work is for`,+(4*Math.min(P.W[v],6)/5).toFixed(1));});
+  d.v.forEach(v=>{if(P.energyV.has(v)&&!P.W[v])add("ev:"+v,`you lose track of time doing things that use “${VLABEL(v)}”`,1);});
+  if(P.energyModes[d.m]&&d.m!==P.primary&&d.m!==P.secondary)add("em","some of what lights you up happens "+MODEWORD[d.m],1);
+  d.c.forEach(c=>{if(P.energyC.has(c)&&!P.condPos.has(c))add("ec:"+c,"what lights you up comes with "+CONDWORD[c],1);});
+  d.v.forEach(v=>{if(P.drainV.has(v))add("dv:"+v,`you're drained by work built on “${VLABEL(v)}”`,-2);});
+  d.c.forEach(c=>{if(P.condPos.has(c))add("c:"+c,"you want "+CONDWORD[c],2);if(P.condDrain.has(c))add("dc:"+c,"you flagged "+CONDWORD[c]+" as a drain",-3);});
+  if(S.f61==='a'){if(SPECIALIST.includes(d.p))add("f61","you chose depth over range",3);if(GENERALIST.includes(d.p))add("f61","you chose depth over range",-3);}
+  if(S.f61==='b'){if(GENERALIST.includes(d.p))add("f61","you chose range over depth",3);if(SPECIALIST.includes(d.p))add("f61","you chose range over depth",-3);}
+  if(S.f62==='a'){if(INTIMATE.includes(d.p))add("f62","you'd rather help a few people deeply",3);if(SYSTEMIC.includes(d.p))add("f62","you'd rather help a few people deeply",-3);}
+  if(S.f62==='b'){if(SYSTEMIC.includes(d.p))add("f62","you'd rather reach many people a little",3);if(INTIMATE.includes(d.p))add("f62","you'd rather reach many people a little",-3);}
   return {s:+s.toFixed(1),rows:rowsOut};
 }
-const RANKWORD=["first","second","third"];
 const CONDWORD={"Autonomy":"open space to figure things out","Steady":"steady, deep work","Behind-the-scenes":"working behind the scenes","Solo":"solo focus","Team":"team energy","Out-front":"being out front","Structure":"clear structure","High-stakes":"stakes and speed"};
-function whyLines(d,P){
-  const out=[];
-  S.ranked.forEach((vi,r)=>{const tok=VALUES[vi][2];if(d.v.includes(tok))out.push(`You put “${VALUES[vi][0]}” ${RANKWORD[r]}. This door is built on it.`);});
-  if(P.primary&&d.m===P.primary)out.push(`Your center of gravity is ${d.m.toLowerCase()} — so is this door's.`);
-  const condHits=d.c.filter(c=>P.condPos.has(c)).slice(0,2);
-  if(condHits.length)out.push(`It runs on ${condHits.map(c=>CONDWORD[c]).join(" and ")} — the conditions you chose.`);
-  if(S.f61==='a'&&SPECIALIST.includes(d.p))out.push(`You chose depth over breadth. This is a depth door.`);
-  if(S.f61==='b'&&GENERALIST.includes(d.p))out.push(`You chose range over depth. This door rewards range.`);
-  if(S.f62==='a'&&INTIMATE.includes(d.p))out.push(`You'd rather help a few deeply. Here, you would.`);
-  if(S.f62==='b'&&SYSTEMIC.includes(d.p))out.push(`You'd rather reach many. This door scales.`);
-  const eHit=[...S.energy,...S.play].map(i=>ENERGIZERS[i]).find(e=>(e[1].v||[]).some(v=>d.v.includes(v))||e[1].mode===d.m||(e[1].c||[]).some(c=>d.c.includes(c)));
-  if(eHit)out.push(`You lose track of time ${eHit[0].toLowerCase()} — that's the daily texture here.`);
-  return out.slice(0,4);
-}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+
+/* the personal friction line: only when one of your own answers actually hits this door */
 function frictionLine(d,P){
   const drain=d.c.find(c=>P.condDrain.has(c));
-  if(drain)return `Worth knowing: this door's daily life includes ${CONDWORD[drain]} — which you flagged as a drain. If you open it, find the version without that.`;
+  if(drain)return `For you specifically: this door's days include ${CONDWORD[drain]}, which you flagged as a drain. If you open it, look for the version without that.`;
   const opp={"Solo":"Team","Team":"Solo","Out-front":"Behind-the-scenes","Behind-the-scenes":"Out-front","Structure":"Autonomy","Autonomy":"Structure","Steady":"High-stakes","High-stakes":"Steady"};
   const clash=d.c.find(c=>P.condPos.has(opp[c]));
-  if(clash)return `Worth knowing: this door leans ${CONDWORD[clash]}; you leaned the other way. A fit — if you can shape the conditions.`;
-  return `No door is free. Ask someone living behind this one what it costs.`;
+  if(clash)return `For you specifically: this door leans toward ${CONDWORD[clash]}, and you leaned the other way. It can still fit if you can shape the conditions.`;
+  return "";
 }
+
+/* "Why this and not that": the one answer that separates a door from the door that scored closest to it */
+function neighborLine(x,scored){
+  const others=scored.filter(y=>y.d.p!==x.d.p);
+  const near=others.reduce((a,b)=>Math.abs(b.s-x.s)<Math.abs(a.s-x.s)?b:a);
+  const tally=r=>{const m={};r.forEach(([why,pts,key])=>{m[key]=m[key]||{why,pts:0};m[key].pts+=pts;});return m;};
+  const ahead=x.s>=near.s;
+  const [W,L]=ahead?[x,near]:[near,x];
+  const TW=tally(W.rows),TL=tally(L.rows);
+  let best=null;
+  new Set([...Object.keys(TW),...Object.keys(TL)]).forEach(k=>{
+    const w=TW[k]?TW[k].pts:0,l=TL[k]?TL[k].pts:0,diff=w-l;
+    if(diff>0&&(!best||diff>best.diff))best={diff,w,l,why:(TW[k]||TL[k]).why};});
+  if(!best||best.diff<1)return `Why this and not ${near.d.p}? They scored almost the same on everything you told us. Read both and notice which one you lean toward.`;
+  const reason=(best.l<0&&-best.l>=best.w)?`${best.why}, which counts against ${L.d.p}`:`${best.why}, which counts for ${W.d.p}${best.l>0?" more than":" and not"} for ${L.d.p}`;
+  const flip=best.diff>Math.abs(x.s-near.s)?" Change that one answer and they'd likely swap places.":"";
+  return `Why this and not ${near.d.p}? ${W.d.p} came out ahead mostly because ${reason}.${flip}`;
+}
+
+/* ============ INSIGHTS: what the answers say together ============ */
+/* Which mode each energizer lives in (used only to compare what you say with what you'd do for fun). */
+const ENERGY_MODE=["Ideas","Things","People","Ideas","Ideas","People","People","Things","People"];
+function valueEvidence(){
+  const ev={};const hit=(t,src)=>{(ev[t]=ev[t]||new Set()).add(src);};
+  S.ranked.forEach(i=>hit(VALUES[i][2],"ranked"));
+  S.loss.forEach(i=>hit(VALUES[i][2],"loss"));
+  S.energy.forEach(i=>(ENERGIZERS[i][1].v||[]).forEach(t=>hit(t,"energy")));
+  S.play.forEach(i=>(ENERGIZERS[i][1].v||[]).forEach(t=>hit(t,"play")));
+  return ev;
+}
+const SRCWORD={ranked:"your ranked values",loss:"what you'd hate to lose",energy:"what you lose track of time doing",play:"what feels like play"};
+const listWords=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function throughLine(){
+  const ev=valueEvidence();
+  const hidden=Object.entries(ev).filter(([t,src])=>!src.has("ranked")&&src.size>=2).sort((a,b)=>b[1].size-a[1].size)[0];
+  if(hidden){const [t,src]=hidden;return {kicker:"Something you didn't rank",title:`“${VLABEL(t)}” matters more than you said`,
+    body:`You left “${VLABEL(t)}” out of your top three, but it showed up in ${listWords([...src].map(x=>SRCWORD[x]))}. People often rank what they think should matter and reveal what actually does.`,
+    after:`Hold your doors up against this one too. A door that leaves no room for it may look right and still feel thin.`};}
+  const bed=Object.entries(ev).filter(([t,src])=>src.has("ranked")&&src.size>=3).sort((a,b)=>b[1].size-a[1].size)[0];
+  if(bed){const [t,src]=bed;return {kicker:"Your through-line",title:`“${VLABEL(t)}” is bedrock, not a preference`,
+    body:`It came up in ${listWords([...src].map(x=>SRCWORD[x]))}: separate questions, asked different ways, all pointing at the same thing.`,
+    after:`That makes it the most reliable thing on this page. Any door that starves it will go stale, however well the rest fits.`};}
+  const loss=S.loss.map(i=>VALUES[i][2]);
+  if(S.ranked.length&&loss.length&&!loss.includes(VALUES[S.ranked[0]][2])){const top=VALUES[S.ranked[0]][0];
+    return {kicker:"Wanting vs. losing",title:`You ranked “${top}” first, but wouldn't miss it most`,
+    body:`What you'd hate to lose was ${listWords(S.loss.map(i=>`“${VALUES[i][0]}”`))}. Wanting is about where you hope to go; losing is about what's already holding you up.`,
+    after:`Both are true. The best doors give you the first without taking away the second.`};}
+  return null;
+}
+function tensions(P){
+  const T=[];const dr=new Set(S.drain);const ranked=S.ranked.map(i=>VALUES[i][2]);
+  const add=(score,title,body,after)=>T.push({score,kicker:"A tension you're holding",title,body,after});
+  if(P.primary==="People"&&(dr.has(0)||dr.has(1)||dr.has(8)))
+    add(5,"A people person who's drained by people work",
+      `You said you're at your best with people, but you're drained by ${listWords([dr.has(1)&&"coordinating other people's work",dr.has(0)&&"meetings about meetings",dr.has(8)&&"constant small talk"].filter(Boolean))}. That isn't a contradiction. It means you want people one at a time, with something real on the table.`,
+      `“People” jobs built on logistics or crowds will feel wrong even when they score well. Look for the version that's one conversation at a time.`);
+  if(P.primary&&S.play.length>=2){
+    const c={};S.play.forEach(i=>c[ENERGY_MODE[i]]=(c[ENERGY_MODE[i]]||0)+1);
+    const [m,n]=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+    if(m!==P.primary&&n>=2)add(4,"What you say vs. what you do for fun",
+      `At work you said you're best ${MODEWORD[P.primary]}. On a free Saturday, you'd choose things you do ${MODEWORD[m]}.`,
+      `Neither is wrong, but notice it. Sometimes the Saturday answer is the one your current work has trained out of you.`);}
+  if(ranked.includes("Freedom")&&S.q12<=1)add(4,"You want freedom, and you want structure",
+    `You ranked “Freedom” in your top three, then chose clear structure over open space. Most people who say both mean freedom over <i>what</i> and <i>when</i>, inside a frame they trust.`,
+    `Doors that hand you total open space may feel less free than you expect. Look for ownership inside a clear frame.`);
+  if((ranked.includes("Recognition")||S.f64==='a')&&S.q10>=3)add(4,"You want credit, from behind the scenes",
+    `You said being seen for good work matters, and you also chose behind the scenes over out front.`,
+    `That's a real and common combination: you want your work to be the visible thing, not you. Look for doors where the output carries your name.`);
+  if(S.q10<=1&&dr.has(3))add(4,"Out front, but not the center of attention",
+    `You chose out front over behind the scenes, but being the center of attention drains you.`,
+    `That reads as wanting to lead and be visible for the work, not to perform. Doors that are all stage and spotlight won't fit; doors where you're out front with a purpose might.`);
+  if(S.f62==='b'&&dr.has(3))add(3,"Wide reach without the spotlight",
+    `You'd rather help many people a little, and being the center of attention drains you.`,
+    `So the reach has to come from something you build or shape, not from a stage. Scale through systems, writing or tools, not through presence.`);
+  if(S.q11>=3&&(dr.has(0)||dr.has(1)))add(3,"Team energy without the management",
+    `You chose team energy over solo focus, but you're drained by ${dr.has(1)?"coordinating other people's work":"meetings about meetings"}.`,
+    `You want to be in it with people, not running them. Watch for doors where “team” quietly means coordinating everyone else.`);
+  if(ranked.includes("Helping")&&S.q11<=1&&S.q8===0)add(3,"A helper who works best alone",
+    `Helping is in your top three, and you also lean hard toward solo focus and quietly perfecting things on your own.`,
+    `Helping doesn't have to mean being in the room. Some of the most useful helpers build the thing everyone else relies on.`);
+  if(S.f63==='a'&&dr.has(7))add(3,"Meaning without the pressure",
+    `You want work worth being consumed by, but high-pressure deadlines drain you.`,
+    `So the intensity you want is depth, not urgency. A slow, demanding craft may suit you better than a fast, high-stakes mission.`);
+  if(S.f61==='a'&&new Set([...S.energy,...S.play]).size>=5)add(2,"Depth, with a lot that lights you up",
+    `You chose to be the best at one thing, yet a wide range of activities light you up.`,
+    `It may be that depth is how you want to be known, and range is how you want to spend a Saturday. Both can be true; just don't let a deep door wall off everything else.`);
+  return T.sort((a,b)=>b.score-a.score)[0]||null;
+}
+const DIALS=[["Steady","High-stakes","q9"],["Out-front","Behind-the-scenes","q10"],["Solo","Team","q11"],["Structure","Autonomy","q12"]];
+function sharedTrait(top,P){
+  for(const [a,b,q] of DIALS){
+    for(const c of [a,b]){
+      if(top.every(x=>x.d.c.includes(c))&&S[q]===2)
+        return {kicker:"What your doors have in common",title:`All your top doors lean toward ${CONDWORD[c]}`,
+          body:`You left that dial in the middle, but your values pulled you there anyway: ${listWords(top.map(x=>x.d.p))} all run on ${CONDWORD[c]}.`,
+          after:`Worth asking whether that's a room you've been avoiding, or one you've been in all along without naming it.`};}}
+  const modes=new Set(top.map(x=>x.d.m));
+  if(!P.primary&&modes.size===1){const m=[...modes][0];
+    return {kicker:"What your doors have in common",title:`You said “it depends”, and your answers chose ${MODEWORD[m]}`,
+      body:`Every one of your top doors is a ${m.toLowerCase()} door. You didn't pick a mode, but the rest of your answers did.`,after:""};}
+  if(modes.size===3)return {kicker:"What your doors have in common",title:"Your top doors span head, people and hands",
+    body:`That means your working style isn't what's deciding your fit. Your values are.`,
+    after:`So when you compare doors, compare what each one is <i>for</i>, not what the days look like.`};
+  return null;
+}
+/* the answer doing the most work: the non-value answer that moved the most points across all doors */
+function heaviestAnswer(scored){
+  const m={};
+  scored.forEach(x=>x.rows.forEach(([why,pts,key])=>{if(/^(v|ev):|^mode$|^em$/.test(key))return;(m[key]=m[key]||{why,tot:0,up:[],down:[]});m[key].tot+=Math.abs(pts);(pts>0?m[key].up:m[key].down).push([x.d.p,pts]);}));
+  const best=Object.values(m).sort((a,b)=>b.tot-a.tot)[0];
+  if(!best||best.tot<6)return null;
+  const up=best.up.sort((a,b)=>b[1]-a[1]).slice(0,2).map(u=>u[0]);
+  const down=best.down.sort((a,b)=>a[1]-b[1]).slice(0,2).map(u=>u[0]);
+  return {kicker:"The answer doing the most work",title:cap(best.why),
+    body:`Of everything you told us, this moved your results the most${up.length?`: it lifted ${listWords(up)}`:""}${down.length?`${up.length?" and":":"} pushed ${listWords(down)} down`:""}.`,
+    after:`If that answer was a close call for you, take it seriously. Your doors would look different the other way.`};
+}
+function insightHTML(x){return `<div class="insight"><div class="kicker">${x.kicker}</div><h3>${x.title}</h3><p>${x.body}</p>${x.after?`<p>${x.after}</p>`:""}</div>`;}
 
 /* ============ RESULTS ============ */
 function showResults(){
@@ -421,20 +559,41 @@ function showResults(){
   const surprise=scored.find(x=>!used.has(x.d.p)&&x.s>0&&(!P.primary||x.d.m!==P.primary));
   const bands=[["Strong resonance",strong],["Worth exploring",explore]];
   if(surprise)bands.push(["A surprising possibility",[surprise]]);
+
+  const cards=[throughLine(),tensions(P),sharedTrait(scored.slice(0,3),P)].filter(Boolean);
+  if(cards.length<2){const h=heaviestAnswer(scored);if(h)cards.push(h);}
+  document.getElementById('insights').innerHTML=cards.length?
+    `<div class="band-label">What your answers say together</div>`+cards.map(insightHTML).join(''):'';
+
   const B=document.getElementById('bands');B.innerHTML='';
   bands.forEach(([label,list])=>{
     if(!list.length)return;
     const sec=document.createElement('div');sec.className='band';
-    sec.innerHTML=`<div class="band-label">${label}</div><div class="doors">`+list.map(x=>doorHTML(x,P)).join('')+`</div>`;
+    sec.innerHTML=`<div class="band-label">${label}</div><div class="doors">`+list.map(x=>doorHTML(x,P,scored)).join('')+`</div>`;
     B.appendChild(sec);});
+
+  /* notably not you: the lowest-scoring door, with the answer that pushed it furthest away */
+  const last=scored[scored.length-1];
+  const neg=last.rows.filter(r=>r[1]<0).sort((a,b)=>a[1]-b[1])[0];
+  const why=neg?`Mostly because ${neg[0]}.`:`It's built on ${listWords(last.d.v.map(v=>`“${VLABEL(v)}”`))}, and none of that showed up in your answers.`;
+  document.getElementById('notyou').innerHTML=`<div class="band-label" style="margin-bottom:10px">Notably not you, right now</div>
+    <div class="door-name">${last.d.p}</div><div>${why}</div>
+    <div style="margin-top:6px;color:var(--ink-soft)">In its own words, it isn't for: ${last.d.not}</div>`;
+
+  /* one next step: the top door's first experiment */
+  const first=scored[0];
+  const q20=(S.open.q20||'').trim();
+  document.getElementById('nextstep').innerHTML=`<div class="kicker">One thing to try this week</div>
+    ${q20?`<div class="echo">When you felt most like yourself, you were: “${esc(q20)}”</div>`:''}
+    <div class="big">${first.d.exp[0]}</div>
+    <div class="small">From ${first.d.p}. ${q20?"Does it rhyme with that moment? Try it and find out.":"Try it and notice whether you want more of it."} A door is a hypothesis, and this is the cheapest way to test it.</div>`;
+
   document.getElementById('roleNote').textContent=P.role==="expression"?ROLENOTE.expression:P.role==="foundation"?ROLENOTE.foundation:'';
   const q1=(S.open.q1||'').trim();
   document.getElementById('q1echo').textContent=q1?`You said: “${q1}”`:'';
-  const q20=(S.open.q20||'').trim();
-  document.getElementById('q20echo').innerHTML=q20?`When you felt most like yourself, you were: <i>“${q20}”</i><br>Hold that next to these doors. The right one should rhyme with it.`:'';
   const tb=document.getElementById('scoretbl');
-  tb.innerHTML=`<table><tr><th>door</th><th>signal</th><th class="n">points</th><th class="n">total</th></tr>`+
-    scored.slice(0,6).map(x=>x.rows.map((r,i)=>`<tr><td>${i===0?x.d.p:''}</td><td>${r[0]}</td><td class="n">${r[1]>0?'+':''}${r[1]}</td><td class="n">${i===0?x.s:''}</td></tr>`).join('')).join('')+`</table>`;
+  tb.innerHTML=`<table><tr><th>door</th><th>what it came from</th><th class="n">points</th><th class="n">total</th></tr>`+
+    scored.slice(0,6).map(x=>x.rows.map((r,i)=>`<tr><td class="door-col">${i===0?x.d.p:''}</td><td>${cap(r[0])}</td><td class="n">${r[1]>0?'+':''}${r[1]}</td><td class="n">${i===0?x.s:''}</td></tr>`).join('')).join('')+`</table>`;
   document.getElementById('intake').style.display='none';
   document.getElementById('results').style.display='block';
   window.scrollTo({top:0});
@@ -444,15 +603,19 @@ const STEADY_DOORS=DOORS.filter(d=>d.c.includes("Structure")||d.c.includes("Stea
 function roleLead(d,P){if(!P.role)return 0;const steady=STEADY_DOORS.includes(d.p);return (P.role==="foundation")===steady?1:0;}
 const ROLENOTE={expression:"You said work should be an expression of who you are, so when two doors score the same, the one you could pour yourself into comes first.",
 foundation:"You said work should be a stable foundation for a full life, so when two doors score the same, the steadier, more boundaried one comes first."};
-function doorHTML(x,P){
-  const d=x.d;
-  return `<div class="doorwrap" onclick="this.classList.toggle('open')">
-    <div class="door m-${d.m}"><span class="knob"></span>
+function toggleDoor(el){el.parentElement.classList.toggle('open');}
+function doorHTML(x,P,scored){
+  const d=x.d;const personal=frictionLine(d,P);
+  return `<div class="doorwrap">
+    <div class="door m-${d.m}" role="button" tabindex="0" onclick="toggleDoor(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDoor(this)}"><span class="knob"></span>
       <div class="mode-tag">${d.m}</div><div class="door-name">${d.p}</div>
       <span class="tap">tap to open</span></div>
     <div class="inside"><div class="essence">${d.e}</div>
-      <ul>${whyLines(d,P).map(l=>`<li>${l}</li>`).join('')}</ul>
-      <div class="friction">${frictionLine(d,P)}</div></div></div>`;
+      <div class="sec"><div class="sec-label">A day in it</div>${d.day}</div>
+      <div class="sec"><div class="sec-label">What it asks you to give up</div>${d.give}</div>
+      <div class="sec"><div class="sec-label">One honest watch-out</div>${d.watch}${personal?`<div class="personal">${personal}</div>`:''}</div>
+      <div class="neighbor">${neighborLine(x,scored)}</div>
+      <div class="try"><b>Try this:</b> ${d.exp[0]}</div></div></div>`;
 }
 document.getElementById('go').onclick=showResults;
 function startOver(){location.reload();}
